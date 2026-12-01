@@ -1,0 +1,369 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage{abakos}
+\usepackage[brazilian,english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{abntex2cite} 
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{setspace}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Capa da revista
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\monog}{Predição da Eficiência Energética em Datacenters utilizando Inteligência Artificial: Uma Abordagem Baseada em Modelagem de Consumo}
+\newcommand{\monogES}{Predicting Energy Efficiency in Data Centers using Artificial Intelligence: A Consumption Modeling-Based Approach}
+\newcommand{\origem}{Brasil}
+\newcommand{\editorial}{\textbf{Abakós}, Belo Horizonte, v. 14, n. 1, p. 00-00, Maio 2026 - ISSN: 2316-9451}
+
+%%%%%%%%%%%%%%%%% INFORMAÇÕES SOBRE AUTORES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\AutorA}{Jorge Inácio de Oliveira}
+\newcommand{\funcaoA}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursA}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailA}{jorge.oliveira@sga.pucminas.br}
+
+\newcommand{\AutorB}{Leonardo Piuzana Pizani}
+\newcommand{\funcaoB}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursB}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailB}{leonardo.pizani@sga.pucminas.br}
+
+\newcommand{\AutorC}{Lucas José de Freitas}
+\newcommand{\funcaoC}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursC}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailC}{ljfreitas@sga.pucminas.br}
+
+\newcommand{\AutorD}{Tiago Carvalho Moscoso}
+\newcommand{\funcaoD}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursD}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailD}{tiago.moscoso@sga.pucminas.br}
+
+\newcommand{\AutorE}{Pedro Américo Almeida Magalhães Júnior}
+\newcommand{\funcaoE}{Orientador. Doutor em Engenharia}
+\newcommand{\cursE}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailE}{pamerico@pucminas.br}
+
+\newcommand{\keyword}[1]{\textsf{#1}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Pagina de titulo
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{flushleft}
+\begin{minipage} [c][5cm][b]{16.5cm} 
+\includegraphics[scale=1.1]{figuras/pucmg.png} 
+\end{minipage}
+ \vspace{0cm} { 
+ \singlespacing \Large{\monog \symbolfootnote[1]{Submetido em 26/03/2026 - Aceito em DD/MM/AAAA} \\ }
+  \normalsize{\monogES}
+ }
+\end{flushleft}
+
+\begin{flushright}
+\singlespacing 
+\normalsize{\AutorA \footnote{\funcaoA. \cursA, \origem. E-mail: \emailA }} \\
+\normalsize{\AutorB \footnote{\funcaoB. \cursB, \origem. E-mail: \emailB }} \\
+\normalsize{\AutorC \footnote{\funcaoC. \cursC, \origem. E-mail: \emailC }} \\
+\normalsize{\AutorD \footnote{\funcaoD. \cursD, \origem. E-mail: \emailD }} \\
+\normalsize{\AutorE \footnote{\funcaoE. \cursE, \origem. E-mail: \emailE }} \\
+\end{flushright}
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+Os datacenters são infraestruturas fundamentais para o armazenamento, processamento e distribuição de dados em larga escala, sustentando a maior parte dos serviços digitais atuais. Com o rápido crescimento de aplicações de alto desempenho computacional, particularmente no campo da Inteligência Artificial, o consumo de energia dessas instalações aumentou significativamente. Isso gera impactos que vão além das preocupações ambientais: a sobrecarga nas redes elétricas locais, o aumento dos custos operacionais e os conflitos com comunidades vizinhas demonstram que a eficiência energética é um fator crítico em diversas frentes.
+Diante desse contexto, este estudo propõe o desenvolvimento e a validação de uma abordagem baseada em Inteligência Artificial para otimizar o consumo de energia em datacenters. O objetivo principal é identificar ineficiências operacionais e propor estratégias para mitigar o desperdício de energia, utilizando modelos de aprendizado de máquina capazes de reconhecer padrões de uso. Em última análise, esta pesquisa visa reduzir o índice de Eficiência do Uso de Energia (PUE, na sigla em inglês), aprimorar a eficiência operacional e contribuir para uma utilização mais inteligente e sustentável dos recursos energéticos em ambientes computacionais de grande escala.
+\\\textbf{\keyword{Palavras-chave: }} Eficiência Energética. Datacenters. Inteligência Artificial. Otimização de Consumo.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage 
+\selectlanguage{english}
+\begin{abstract}
+\noindent
+Datacenters are fundamental infrastructures for large-scale data storage, processing, and distribution, underpinning most of today's digital services. With the rapid growth of compute-intensive applications, particularly in the field of Artificial Intelligence, the energy consumption of these facilities has increased significantly. This creates impacts that extend beyond environmental concerns: the strain on local power grids, rising operational costs, and conflicts with neighboring communities all demonstrate that energy efficiency is a critical factor on multiple fronts. In light of this context, this study proposes the development and validation of an Artificial Intelligence-based approach to optimize energy consumption in datacenters. The main objective is to identify operational inefficiencies and propose strategies to mitigate energy waste, leveraging machine learning models capable of recognizing usage patterns. Ultimately, this research aims to lower the Power Usage Effectiveness (PUE) ratio, enhance operational efficiency, and contribute to a smarter and more sustainable utilization of energy resources in large-scale computing environments.
+\\\textbf{\keyword{Keywords: }} Energy Efficiency. Datacenters. Artificial Intelligence. Consumption Optimization.
+\end{abstract}
+
+\newpage
+
+\selectlanguage{brazilian}
+ \onehalfspace 
+ \setlength{\parindent}{1.25cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% INICIO DO TEXTO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 1. INTRODUÇÃO (VERSÃO REVISADA)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introdução}
+
+\subsection{Contextualização}
+
+Os centros de processamento de dados (datacenters) evoluíram de salas de servido
+res isoladas para infraestruturas globais massivas que sustentam a economia digital moderna.
+Desde o surgimento da computação em nuvem até a expansão atual da Inteligência Artificial
+(IA), a densidade de processamento cresceu exponencialmente. Historicamente, a gestão des
+sas unidades focava exclusivamente na disponibilidade e redundância dos sistemas; entretanto,
+o consumo elétrico tornou-se o principal desafio operacional, representando hoje uma parcela
+significativa do consumo global de energia. Segundo estimativas recentes, os datacenters res
+pondem por entre 1\% e 3\% do consumo mundial de eletricidade (SHAFFI et al., 2026), com
+projeções de crescimento acelerado impulsionadas pela expansão de cargas de trabalho de IA
+generativa. Diante desse cenário, a presente pesquisa aborda a predição do consumo energético em datacenters, utilizando técnicas de Aprendizado de Máquina (Machine Learning), situando
+se na interseção entre a Engenharia de Computação, Ciência de Dados e Eficiência Energética
+Industrial.
+Os impactos dessa demanda energética crescente ultrapassam a dimensão ambiental e
+se manifestam de forma concreta em múltiplas esferas. Do ponto de vista da infraestrutura
+elétrica, a concentração de datacenters em determinadas regiões gera sobrecarga nas redes de
+distribuição, podendo comprometer a estabilidade do fornecimento para residências e indústrias
+locais. Em mercados como o norte da Virgínia (EUA) e Dublin (Irlanda), concessionárias já
+enfrentam dificuldades para atender a novas solicitações de conexão à rede, e em alguns casos
+a construção de novos datacenters tem sido restringida ou condicionada à expansão prévia da
+infraestrutura de transmissão. Na esfera econômica, o custo de energia representa uma parcela
+expressiva do custo operacional total de um datacenter (GAO, 2014), e a ineficiência no seu
+uso eleva diretamente as despesas, reduz margens e pode tornar operações economicamente
+inviáveis em regiões com tarifas mais altas. Do ponto de vista social, conflitos têm emergido
+entre operadores de datacenters e comunidades vizinhas em razão do uso intensivo de água
+para sistemas de refrigeração, da poluição sonora gerada por equipamentos de ventilação e
+geradores, e da percepção de que populações locais absorvem externalidades negativas para
+sustentar serviços que beneficiam predominantemente grandes corporações tecnológicas.
+O problema técnico central reside na ineficiência causada pela natureza dinâmica e mui
+tas vezes imprevisível das cargas de trabalho (workloads). Atualmente, sistemas de resfria
+mento e distribuição de energia são frequentemente mantidos em níveis máximos para evitar
+falhas durante picos de demanda, o que resulta em desperdício energético quando o processa
+mento está em níveis baixos. Essa prática eleva o índice de Power Usage Effectiveness (PUE),
+que mede a razão entre a energia total consumida pelo datacenter e a energia efetivamente uti
+lizada pelos equipamentos de TI, para valores significativamente acima do ideal teórico de 1,0.
+
+As soluções de gestão vigentes baseiam-se majoritariamente em modelos reativos ou estatísti
+cas lineares que falham em capturar a complexidade dos padrões de consumo modernos. Diante
+desse contexto, técnicas de Aprendizado de Máquina e Inteligência Artificial apresentam-se
+como alternativas promissoras para a modelagem e predição do consumo energético, ao iden
+tificar padrões não lineares entre variáveis operacionais e demanda elétrica.
+
+\subsection{Objetivos}
+
+\subsubsection{Objetivo Geral}
+
+O objetivo geral deste trabalho é desenvolver e validar uma abordagem baseada em Inteligência Artificial para a predição do consumo energético em datacenters. A proposta utiliza métricas operacionais da infraestrutura computacional para estimar a demanda elétrica e avaliar a eficiência energética, priorizando algoritmos e técnicas de IA que conciliem alto desempenho e baixa complexidade computacional.
+
+\subsubsection{Objetivos Específicos}
+
+Para alcançar o objetivo geral, são definidos os seguintes objetivos específicos:
+
+• Realizar uma revisão bibliográfica sobre eficiência energética em datacenters, métricas operacionais e o uso de modelos preditivos de Aprendizado de Máquina;
+
+• Selecionar e preparar bases de dados contendo métricas operacionais (utilização de CPU, memória, tráfego de rede e tipos de carga) associadas ao consumo energético;
+
+• Aplicar técnicas de pré-processamento, limpeza, normalização e engenharia de atributos nos dados coletados;
+
+• Implementar e treinar modelos preditivos de baixa complexidade computacional (como regressão linear regularizada, árvores de decisão e ensemble compactos) para estimativa de demanda energética;
+
+• Avaliar e comparar o desempenho preditivo dos modelos por meio das métricas MAE (\textit{Mean Absolute Error}), RMSE (\textit{Root Mean Squared Error}) e $R^2$;
+
+• Analisar a acurácia dos modelos frente a diferentes regimes e cenários de carga computacional.
+
+\subsection{Justificativa}
+
+A realização deste trabalho justifica-se pela crescente relevância dos datacenters na in
+fraestrutura digital contemporânea e pelo impacto energético associado à sua operação. À me
+dida que aplicações baseadas em computação em nuvem, processamento massivo de dados e
+Inteligência Artificial se expandem, aumenta também a necessidade de estratégias capazes de
+tornar essas infraestruturas mais eficientes, sustentáveis e economicamente viáveis. Conforme
+apontado por Song et al. (2026), o desenvolvimento de datacenters verdes é essencial para a
+eficiência energética urbana e para a viabilidade econômica da expansão de serviços de IA, com
+dados indicando que o índice PUE caiu de valores superiores a 2,2 para aproximadamente 1,48
+ao longo de um período recente de modernização.
+Do ponto de vista técnico, a predição do consumo energético poderá contribuir para
+o planejamento mais adequado da infraestrutura, permitindo estimar demandas futuras, avaliar
+cenários de carga e identificar situações em que o consumo permanece elevado mesmo diante de
+baixa utilização computacional. Essa capacidade é relevante para evitar tanto o subdimensiona
+mento, que pode comprometer a disponibilidade dos serviços, quanto o superdimensionamento,
+que tende a elevar custos e desperdícios.
+No aspecto econômico, a energia elétrica representa uma parcela expressiva dos custos
+operacionais de um datacenter. Assim, modelos capazes de antecipar padrões de consumo permitirão a quantificação precisa da demanda elétrica. A investigação de modelos compactos de Aprendizado de Máquina viabiliza a execução de predições com baixo overhead de processamento, demonstrando que é possível atingir alto desempenho preditivo sem recorrer a arquiteturas excessivamente complexas ou de treinamento custoso.
+Além disso, a utilização de métricas
+como o PUE permitirá avaliar a relação entre energia total consumida e energia efetivamente
+utilizada pelos equipamentos de TI, subsidiando análises comparativas entre diferentes confi
+gurações e cenários operacionais.
+Sob a perspectiva ambiental e regulatória, a eficiência energética em datacenters tem
+se tornado uma exigência crescente, especialmente em regiões que adotam políticas de sus
+tentabilidade e metas de redução de emissões. Na União Europeia, exigências regulatórias
+crescentes — como as estabelecidas pela Diretiva de Eficiência Energética (EED) — têm im
+pulsionado operadores de datacenters a reportar indicadores de eficiência energética, incluindo
+o PUE, como parte de um movimento mais amplo de alinhamento das infraestruturas de TI
+aos princípios de sustentabilidade e governança ESG (Environmental, Social, and Governance)
+\cite{zatonatska2024comprehensive}. 
+Portanto, este trabalho será relevante por integrar conceitos de Engenharia de Computa
+ção, Ciência de Dados e Eficiência Energética, propondo uma abordagem orientada por dados.
+
+\subsection{Problema da Pesquisa}
+
+Embora os datacenters disponham de mecanismos de monitoramento e controle opera
+cional, a predição precisa do consumo energético ainda representa um desafio devido à natureza
+dinâmica das cargas computacionais e às relações não lineares entre utilização de recursos, tem
+peratura, infraestrutura de suporte e demanda elétrica. Conforme evidenciado por (KAHIL et
+al., 2025), parte significativa da literatura valida suas propostas exclusivamente em ambientes
+simulados, sem evidência de aplicação em cenários reais, o que limita a robustez e a generali
+zação das abordagens propostas.
+Nesse contexto, este trabalho será orientado pela seguinte questão de pesquisa: \textit{como
+modelos de Inteligência Artificial como modelos de Inteligência Artificial de baixa complexidade podem prever com alta acurácia o consumo energético de datacenters a partir de métricas operacionais da infraestrutura computacional?}
+
+\subsection{Escopo e delimitações}
+
+O  escopo deste trabalho será limitado à modelagem preditiva do consumo energético
+em datacenters a partir de métricas operacionais de infraestrutura computacional, incluindo
+variáveis como utilização de CPU, uso de memória, tráfego de rede, tempo de execução e tipo
+de tarefa. Não serão abordados aspectos relacionados à construção civil, projeto físico detalhado
+de salas técnicas, implementação de sistemas reais de refrigeração ou controle automático direto
+de equipamentos industriais.
+A validação será realizada por meio de datasets públicos, dados simulados ou bases
+experimentais disponíveis na literatura, conforme a disponibilidade e adequação ao problema
+proposto. Dessa forma, o trabalho buscará avaliar a capacidade dos modelos preditivos em
+representar padrões de consumo, sem a pretensão de substituir estudos elétricos completos ou
+projetos executivos de infraestrutura.
+
+\section{Referencial Teórico}
+
+O estudo apresentado em \cite{zhai2025} propõe uma abordagem baseada em previsão e otimização para melhoria da eficiência energética em datacenters distribuídos, considerando a integração com fontes de energia renovável. Os autores utilizam modelos baseados em redes neurais do tipo LSTM para prever tanto a carga de trabalho quanto a geração de energia eólica, permitindo a realização de um escalonamento otimizado de tarefas. A partir dessa abordagem, é possível ajustar dinamicamente a alocação de workloads com base na disponibilidade de energia e na demanda computacional, reduzindo o consumo de energia proveniente da rede elétrica e, consequentemente, as emissões de carbono. Os resultados obtidos demonstram melhorias significativas, incluindo aumento na utilização de fontes renováveis e redução de impacto ambiental, evidenciando o potencial da integração entre previsão e tomada de decisão na otimização energética de datacenters.
+
+
+O trabalho apresentado em \cite{xiong2026} propõe um sistema híbrido para previsão do consumo de energia elétrica, baseado na combinação de Support Vector Regression (SVR) com algoritmos meta-heurísticos para otimização de hiperparâmetros. Os autores destacam que a previsão de demanda energética é um problema altamente não linear e dependente de múltiplas variáveis, como fatores climáticos, econômicos e comportamentais. A abordagem proposta utiliza técnicas de otimização, como Particle Swarm Optimization (PSO), Grey Wolf Optimizer (GWO) e Ant Lion Optimizer (ALO), com o objetivo de melhorar a capacidade preditiva do modelo. Os resultados demonstram ganhos expressivos de desempenho, com redução significativa dos erros de previsão e aumento da precisão em relação a modelos tradicionais. Dessa forma, o estudo evidencia o potencial da integração entre aprendizado de máquina e técnicas de otimização para aprimorar a previsão de consumo energético, o que pode ser aplicado em contextos como gerenciamento inteligente de energia em datacenters.
+
+O estudo de \cite{song2026} investiga o impacto da construção de data centers verdes na eficiência energética urbana. Os resultados demonstram que a implementação de green data centers promove melhorias significativas na eficiência energética total, ao integrar tecnologias como uso de energia renovável, sistemas avançados de resfriamento e gerenciamento inteligente de consumo. Além disso, os autores destacam que melhorias em métricas como o Power Usage Effectiveness (PUE) são fundamentais para reduzir o consumo energético, sendo observada uma redução de valores superiores a 2,2 para aproximadamente 1,48 ao longo do período analisado. O estudo também evidencia que práticas de otimização energética, como distribuição eficiente de carga e monitoramento em tempo real, contribuem diretamente para a redução do desperdício energético em ambientes computacionais intensivos.
+
+O trabalho apresentado em \cite{gulmez2026} realiza uma revisão abrangente sobre a aplicação de inteligência artificial na otimização de redes elétricas inteligentes, com foco em aprendizado de máquina, integração de fontes renováveis e segurança cibernética. O autor destaca que a modernização dos sistemas energéticos exige abordagens computacionais capazes de lidar com a variabilidade da geração renovável, a descentralização da rede e o aumento da demanda por decisões em tempo real. Nesse contexto, técnicas como redes neurais convolucionais, redes recorrentes, modelos híbridos e aprendizado por reforço são analisadas como alternativas para previsão de carga, controle operacional e otimização do uso de energia. Os resultados apresentados indicam que modelos baseados em inteligência artificial podem alcançar elevada precisão em tarefas de previsão, além de contribuir para a redução de custos operacionais e para o melhor aproveitamento de fontes renováveis. Dessa forma, o estudo reforça a importância da IA como ferramenta de apoio à eficiência energética e à gestão inteligente de sistemas elétricos, sendo relevante para aplicações em ambientes de alto consumo, como \textit{datacenters}, nos quais a previsão e a otimização do consumo energético são fundamentais.
+
+O trabalho apresentado em \cite{pannocchi2024} aborda métodos de otimização em \textit{datacenters} voltados à alocação de máquinas virtuais em infraestruturas de funções de rede virtualizadas. Os autores investigam o problema de \textit{Virtual Machine Placement}, considerando restrições de CPU, memória, largura de banda e regras de afinidade e anti-afinidade entre componentes virtualizados. A pesquisa compara diferentes estratégias de solução, incluindo programação linear inteira mista (MILP), heurísticas baseadas em algoritmos genéticos e uma heurística baseada em políticas otimizada por algoritmo genético. Embora o foco principal do estudo esteja na alocação eficiente de recursos em ambientes NFV, sua contribuição é relevante para a eficiência energética em \textit{datacenters}, uma vez que o objetivo primário da otimização é minimizar o número de hosts físicos ativos, o que pode reduzir custos operacionais e a pegada energética da infraestrutura. Dessa forma, o artigo contribui para fundamentar a importância da otimização da distribuição de cargas computacionais como estratégia complementar para redução do consumo energético em ambientes de grande escala.
+
+O panorama atual da literatura sobre o tema é sistematizado por \citeonline{kahil2025}, que conduzem uma revisão sistemática seguindo o protocolo PRISMA, analisando 65 estudos publicados entre 2019 e 2024 sobre a aplicação de técnicas de RL e DRL à otimização energética em \textit{datacenters}. Os autores identificam que mais de 60\% dos trabalhos concentram-se exclusivamente em subsistemas de TI, enquanto apenas 21\% abordam o resfriamento de forma isolada, e os demais tratam de otimização conjunta. Os algoritmos predominantes são DQN (33,8\%) e Q-learning (26,2\%), sendo aproximadamente 98\% dos métodos classificados como \textit{model-free}. Uma limitação crítica apontada é que 95\% dos estudos validam suas propostas exclusivamente em ambientes simulados, como EnergyPlus e 6SigmaRoom, sem evidência de aplicação em cenários reais. Essa lacuna é diretamente relevante para o presente trabalho, que busca aproximar os modelos desenvolvidos de condições operacionais mais realistas, reforçando a necessidade de estratégias de validação mais robustas no campo.
+
+Uma referência seminal no uso de dados operacionais reais para otimização de \textit{datacenters} é o trabalho de \citeonline{gao2014}, desenvolvido no Google. O autor aplica uma rede neural com cinco camadas ocultas e 19 variáveis de entrada, incluindo carga de servidores, temperatura e entalpia do ar externo, velocidade de bombas e número de chillers em operação, para prever o índice PUE com erro absoluto médio de 0,004, equivalente a aproximadamente 0,4\% para um PUE de 1,1. A análise de sensibilidade revelou que a entalpia do ar externo e a carga de TI são os fatores de maior impacto sobre o PUE, ao passo que o aumento do \textit{setpoint} de temperatura da água de processo em 3°F promoveu uma redução de 0,005 no índice, confirmada empiricamente. O estudo demonstra que a utilização sistemática de dados de sensores permite capturar interdependências complexas entre variáveis que modelos baseados exclusivamente em formulações físicas não conseguem representar adequadamente, estabelecendo o paradigma \textit{data-driven} para otimização de \textit{datacenters} e influenciando diretamente trabalhos posteriores, incluindo a parceria Google-DeepMind voltada ao controle do sistema de resfriamento via DRL.
+
+Complementarmente, \citeonline{zhang2022} propõem um \textit{framework} de previsão global do consumo energético de \textit{hyperscale datacenters} que integra modelos físico-termodinâmicos com análise estatística, considerando três cenários de \textit{free cooling}: economizador de ar com resfriamento adiabático, economizador de água com torres evaporativas e resfriamento por água do mar. Utilizando dados meteorológicos horários de 60 regiões obtidos da base NOAA ISD, os autores estimam o PUE anual antes da construção das instalações, permitindo análise de viabilidade econômica e ambiental por localização. A análise de sensibilidade de Sobol, conduzida via método quasi-Monte Carlo, demonstra que a temperatura de bulbo seco externo (índice total: 0,717) e a umidade relativa (0,307) dominam a incerteza do PUE, seguidos pela eficiência do UPS (0,202). O estudo também calcula o \textit{Carbon Usage Effectiveness} (CUE) e os custos de eletricidade por região, evidenciando que variáveis exógenas como clima e localização exercem influência determinante sobre a eficiência operacional. Essa perspectiva sugere diretamente a incorporação de variáveis ambientais externas ao modelo proposto neste trabalho como estratégia para aumentar a acurácia das previsões em diferentes cenários operacionais.
+
+No âmbito da explicabilidade de modelos preditivos aplicados a dados energéticos, \citeonline{noorchenarboo2025} investigam a instabilidade das explicações geradas por variantes do SHAP (\textit{SHapley Additive exPlanations}) em modelos de \textit{deep learning} para detecção de anomalias no consumo elétrico. A principal contribuição do trabalho consiste na seleção do conjunto de referência (\textit{background dataset}) com base em similaridade de cosseno ponderada pela importância global das \textit{features}, calculada via \textit{Random Forest}, em vez de amostragem aleatória. Avaliados em cinco \textit{datasets} de diferentes tipos de edificação e dez arquiteturas de redes neurais, os resultados demonstram redução média de 38\% na variabilidade das explicações, com valores entre 26,1\% e 80,3\% dependendo do cenário. Além da capacidade preditiva, a compreensão das decisões do modelo torna-se essencial em contextos que envolvem automação e suporte à tomada de decisão, como o proposto neste trabalho, no qual a transparência dos critérios de otimização contribui para a confiabilidade das recomendações geradas.
+
+A previsão precisa do consumo energético em subsistemas de resfriamento constitui um elemento central para a melhoria da eficiência operacional em ambientes computacionais de alta demanda. Nessa direção, o estudo de \cite{sulaiman2025cnn} propõe um modelo híbrido \textit{Convolutional Neural Network}--\textit{Long Short-Term Memory} (CNN-LSTM) otimizado pelo algoritmo \textit{Barnacles Mating Optimizer} (BMO) para previsão do consumo de potência de \textit{chillers}. A abordagem foi comparada com outros algoritmos meta-heurísticos, como \textit{Genetic Algorithm} (GA), \textit{Particle Swarm Optimization} (PSO), \textit{Ant Colony Optimization} (ACO) e \textit{Differential Evolution} (DE), apresentando desempenho superior em relação às demais combinações testadas. Os resultados reportados pelos autores indicam menor erro de predição e maior capacidade de generalização do modelo proposto, evidenciando que a combinação entre redes neurais híbridas e técnicas avançadas de otimização pode aumentar a precisão da modelagem energética. Além disso, a análise de interpretabilidade com SHAP demonstrou que variáveis relacionadas à temperatura são as mais influentes no processo preditivo, reforçando a relevância do comportamento térmico na previsão do consumo de sistemas de resfriamento.
+
+No contexto da gestão integrada de \textit{green data centers}, o trabalho de \cite{wang2026ea} apresenta o framework EA (\textit{Episodic Approximation}), uma abordagem baseada em \textit{Deep Reinforcement Learning} desenvolvida para problemas de horizonte infinito sem desconto. O estudo considera simultaneamente o escalonamento de cargas de trabalho, o gerenciamento de servidores e o controle de resfriamento em um \textit{datacenter} alimentado parcialmente por energia solar e equipado com sistema híbrido de \textit{cooling}. Os autores mostram que a abordagem é capaz de aprender estratégias relevantes, como adiar cargas flexíveis para períodos com maior disponibilidade de energia renovável e manter a temperatura interna dentro dos limites operacionais com menor consumo da rede elétrica. Em comparação com abordagens anteriores, o método apresentou melhora de desempenho global e redução do consumo de energia da rede, indicando que técnicas de aprendizado por reforço podem ser empregadas não apenas para previsão, mas também para controle operacional inteligente e adaptativo em centros de dados sustentáveis.
+
+Complementando a perspectiva de monitoramento e suporte à decisão, \cite{veigas2025digital} desenvolvem uma abordagem inspirada em \textit{digital twins} para aumentar a eficiência energética de \textit{datacenters} HPC. O trabalho utiliza dados reais do cluster CRESCO7, integrando análise estatística, engenharia de atributos, modelagem preditiva com LightGBM e um \textit{dashboard} interativo desenvolvido em Streamlit. Os autores realizam previsões de temperatura de CPU, carga térmica e consumo energético em horizontes de curto e médio prazo, obtendo baixos erros percentuais e demonstrando a viabilidade de uso em ambiente operacional. Além disso, o sistema proposto incorpora métricas agregadas, como um \textit{health score} por nó, permitindo acompanhamento fino do comportamento térmico e energético da infraestrutura. Essa contribuição é especialmente relevante para o presente trabalho, pois reforça o papel da análise orientada a dados e da visualização interativa na identificação de padrões de consumo e na antecipação de ações corretivas em sistemas computacionais de grande escala.
+
+Sob a ótica da modelagem de carga do \textit{datacenter} para melhorar simultaneamente eficiência energética e qualidade de resposta à demanda, o estudo de \cite{zhou2025load} propõe uma estrutura hierárquica de modelagem baseada nas características ótimas de consumo energético. O trabalho considera, de forma integrada, os subsistemas de computação, resfriamento e condicionamento de energia, buscando representar com maior fidelidade as interações não lineares entre esses elementos. A partir da solução de um problema de otimização energética, os autores extraem características que servem de base para um modelo semanal não linear simplificado, capaz de representar diferentes condições operacionais. Os resultados experimentais indicam elevada precisão do modelo e mostram reduções relevantes em custos de eletricidade, consumo energético e déficit acumulado de corte de carga quando comparado a modelos lineares convencionais. Dessa forma, o estudo contribui ao evidenciar que a modelagem integrada da carga do \textit{datacenter} é fundamental para capturar de forma mais realista o comportamento do consumo e apoiar estratégias de otimização mais eficazes.
+
+Já no campo do controle preditivo aplicado ao sistema de resfriamento, \cite{zhao2024mpc} apresentam uma estratégia de \textit{Model Predictive Control} (MPC) para um sistema multi-\textit{chiller} em \textit{datacenter}, considerando a conservação energética do sistema como um todo. A proposta combina modelos preditivos baseados em LSTM para carga térmica e temperatura da sala de servidores com um algoritmo de otimização que ajusta dinamicamente a temperatura da água gelada e a distribuição de carga entre os \textit{chillers}. Diferentemente de abordagens tradicionais baseadas em PID ou controle nebuloso, o modelo considera explicitamente o equilíbrio entre oferta e demanda de capacidade de resfriamento, além da influência da carga dos equipamentos de TI. Os resultados reportados indicam melhora da estabilidade térmica da sala de servidores e economia de energia do sistema de água gelada quando comparado às estratégias convencionais. Dessa forma, o trabalho reforça que técnicas de controle preditivo podem ser integradas à inteligência computacional para reduzir o consumo energético do \textit{cooling} e, consequentemente, melhorar a eficiência operacional do \textit{datacenter}.
+
+
+As abordagens mais comuns de gestão energética em \textit{datacenters} são baseadas em limiares definidos por regras rígidas, não sendo, portanto, dinâmicas nem sensíveis ao comportamento complexo das arquiteturas atuais, como aponta  \cite{11470282}. Esses métodos operam de forma reativa, ajustando parâmetros apenas após a ocorrência de variações no sistema, o que limita sua capacidade de antecipar picos de demanda e resulta em desperdício energético. Além disso, tais abordagens não conseguem capturar adequadamente as relações não lineares entre carga de trabalho, consumo de energia e temperatura, características intrínsecas de ambientes de alta densidade computacional. Dessa forma, evidencia-se a necessidade de soluções mais avançadas, capazes de aprender padrões operacionais e adaptar-se dinamicamente às condições do sistema.
+
+Para a otimização da eficiência energética em \textit{datacenters}, com foco no gerenciamento inteligente de energia, o trabalho apresentado em \cite{patel2025artificial} descreve a utilização de algoritmos de aprendizado de máquina, uma subárea da Inteligência Artificial voltada ao desenvolvimento de sistemas capazes de aprender a partir de dados sem programação explícita para cada tarefa. Esses algoritmos são aplicados na análise de grandes volumes de dados coletados por sensores distribuídos na infraestrutura, incluindo variáveis como temperatura, umidade, fluxo de ar e padrões de carga computacional. A partir desse conjunto de informações, modelos preditivos são construídos para antecipar demandas energéticas, permitindo a realização de ajustes proativos nos sistemas antes da ocorrência de picos de consumo, contribuindo assim para a redução do desperdício energético. Especificamente, técnicas de IA são aplicadas para otimizar o \textit{cooling}, ajustando dinamicamente parâmetros operacionais com base em previsões de curto prazo, o que reduz o uso excessivo de energia associado a abordagens reativas. Além disso, a alocação inteligente de cargas de trabalho contribui para diminuir o \textit{over-provisioning}, evitando que recursos permaneçam ativos sem necessidade. Como resultado, o estudo reporta reduções entre 20\% e 35\% no consumo energético de sistemas de resfriamento, além de melhorias no índice de PUE entre 0,15 e 0,25, evidenciando que a combinação de previsão de demanda, controle térmico preditivo e otimização de recursos é fundamental para a redução do consumo energético em \textit{datacenters}.
+
+Visto isso, o uso de Inteligência Artificial para otimização do consumo energético, como o estudo apresentado em \cite{11147246}, investiga a aplicação de \textit{Generative AI} em instituições acadêmicas. Nesse trabalho, os autores propõem a automação e otimização de sistemas como iluminação, HVAC e gerenciamento de dispositivos, utilizando capacidades preditivas para antecipar padrões de ocupação, condições climáticas e demanda energética. A metodologia contempla dois estudos de caso: o primeiro baseado em melhorias operacionais (\textit{quick fixes}), combinadas com análise de impacto por meio de questionários; e o segundo voltado à previsão de geração de energia eólica, utilizando modelos como \textit{Multilayer Perceptron} (MLP) e algoritmos baseados em árvores, avaliados por métricas como RMSE e MAE. Os resultados indicam que a IA potencializa estratégias tradicionais de eficiência energética, especialmente em sistemas de climatização, tornando-os mais adaptativos. Além disso, o estudo demonstra boa capacidade preditiva dos modelos, embora aponte limitações relacionadas à qualidade dos dados, custo computacional e generalização, sendo, ainda assim, uma possível abordagem escalável para aplicação em \textit{datacenters}.
+
+As técnicas de Aprendizado por Reforço Profundo (\textit{Deep Reinforcement Learning} – DRL), uma subárea avançada da Inteligência Artificial que combina o Aprendizado por Reforço (\textit{Reinforcement Learning} – RL) com Redes Neurais Profundas (\textit{Deep Learning}), têm sido amplamente utilizadas na otimização de sistemas complexos. Nesse contexto, conforme apresentado em \cite{8885124}, a aplicação dessas técnicas no Centro Nacional de Supercomputação de Singapura (NSCC) possibilitou uma redução de aproximadamente 10\% no consumo de energia.Para isso, foram utilizadas redes neurais do tipo LSTM (\textit{Long Short-Term Memory}) para prever a utilização dos processadores, a temperatura e o consumo energético, com base em dados reais. O treinamento foi realizado de forma \textit{offline}, utilizando um simulador fundamentado nessas redes, permitindo evitar superaquecimentos e melhorar a eficiência operacional. Após essa etapa, um agente baseado em \textit{Deep Q-Network} passou a aprender políticas de alocação de tarefas que maximizam uma função de recompensa, considerando simultaneamente a minimização do consumo energético e da temperatura dos servidores.
+
+O uso de modelos de Inteligência Artificial para análise preditiva são alvos de muitas pesquisas altamente. Assim sendo, o estudo \cite{jonnalagadda2025ai}, emprega técnicas de aprendizado de máquina, incluindo redes neurais profundas e modelos de regressão, para processar dados históricos e em tempo real, como consumo de energia, temperatura, carga de trabalho e desempenho dos sistemas de resfriamento, com o objetivo de prever demandas energéticas e condições operacionais futuras. Essas previsões permitem antecipar variações de carga e necessidades de resfriamento, tornando possível ajustar os sistemas antes da ocorrência de picos de consumo. Além disso, o trabalho utiliza algoritmos de otimização, como o \textit{Particle Swarm Optimization} (PSO), em conjunto com os modelos preditivos, para definir parâmetros operacionais mais eficientes, como a alocação de cargas de trabalho e o controle dos sistemas de \textit{cooling}. A arquitetura proposta organiza esse processo em três camadas: aquisição de dados, processamento analítico e controle operacional. Nas quais os dados coletados são continuamente analisados pelos modelos de IA e convertidos em ações automatizadas que ajustam dinamicamente o funcionamento do \textit{datacenter}.
+
+
+De modo geral, os trabalhos analisados demonstram que a otimização da eficiência energética em \textit{datacenters} depende da integração entre previsão de consumo, controle inteligente de sistemas de resfriamento, alocação eficiente de cargas computacionais e uso de métricas operacionais como o PUE. Observa-se que técnicas baseadas em aprendizado de máquina, redes neurais, modelos híbridos e aprendizado por reforço têm apresentado resultados promissores na identificação de padrões não lineares e na antecipação de variações de demanda. Entretanto, parte significativa da literatura ainda se concentra em ambientes simulados ou em abordagens isoladas, tratando separadamente os subsistemas de TI, resfriamento e energia. Dessa forma, evidencia-se uma lacuna relacionada ao desenvolvimento de abordagens integradas e orientadas por dados, capazes de correlacionar variáveis operacionais, prever o comportamento energético e avaliar a acurácia de modelos preditivos frente a diferentes perfis de carga computacional. Essa lacuna fundamenta a proposta deste trabalho, que busca desenvolver e validar modelos de Inteligência Artificial enxutos e de alto desempenho para a predição precisa do consumo energético em datacenters a partir de variáveis operacionais de TI.
+
+\section{Metodologia}
+
+Este trabalho adota uma abordagem baseada em dados (\textit{data-driven}) para analisar o consumo energético em datacenters, com foco na previsão de cargas computacionais e na identificação de padrões de ineficiência. A metodologia foi estruturada de forma a garantir clareza, reprodutibilidade e rigor científico, sendo composta pelas etapas a seguir.
+
+\subsection{Etapas do Trabalho}
+
+O desenvolvimento da pesquisa foi organizado em etapas sequenciais.
+
+Inicialmente, foi realizada uma revisão bibliográfica, com o objetivo de compreender o estado da arte em eficiência energética em datacenters e a aplicação de técnicas de aprendizado de máquina para previsão de consumo. Com base nessa análise, definiu-se o problema de pesquisa, focando na relação entre a carga computacional e o consumo energético.
+
+Em seguida, foi conduzida a etapa de coleta e preparação dos dados. Foram utilizados dados simulados ou provenientes de bases públicas, contendo variáveis como utilização de CPU, uso de memória e consumo energético. Os dados foram submetidos a procedimentos de limpeza, tratamento de valores inconsistentes e normalização, sendo posteriormente divididos em conjuntos de treinamento e teste.
+
+Após o preparo dos dados, foram desenvolvidos modelos preditivos com o objetivo de estimar o consumo energético a partir das variáveis operacionais. Esses modelos foram avaliados utilizando métricas estatísticas, permitindo verificar sua precisão e capacidade de generalização.
+
+Por fim, os modelos foram aplicados na análise de diferentes cenários de carga, possibilitando identificar padrões de consumo e possibilitando avaliar a robustez e o desempenho dos modelos sob diferentes condições de estresse e utilização computacional.
+
+Os modelos preditivos foram selecionados priorizando estruturas de baixa complexidade e interpretabilidade direta, como Regressão Linear, Ridge/Lasso, Random Forest e Gradient Boosting (XGBoost/LightGBM) com controle de profundidade. O objetivo consiste em avaliar a capacidade de algoritmos leves alcançarem métricas de erro competitivas sem a necessidade de arquiteturas profundas de alto custo computacional.
+
+\subsection{Modelagem Matemática}
+
+O consumo energético total de um datacenter pode ser representado como a soma do consumo dos equipamentos de tecnologia da informação e dos sistemas de infraestrutura:
+
+\begin{equation}
+E_{total} = E_{TI} + E_{infraestrutura}
+\end{equation}
+
+em que $E_{TI}$ corresponde à energia consumida pelos servidores, e $E_{infraestrutura}$ representa o consumo de sistemas auxiliares, como resfriamento e distribuição elétrica.
+
+A eficiência energética do sistema é avaliada por meio do índice Power Usage Effectiveness (PUE), definido como:
+
+\begin{equation}
+PUE = \frac{E_{total}}{E_{TI}}
+\end{equation}
+
+Quanto menor o valor de PUE, maior a eficiência energética do datacenter.
+
+O consumo energético é modelado como uma função das variáveis operacionais:
+
+\begin{equation}
+E_{previsto} = f(CPU, Memória, \ldots)
+\end{equation}
+
+onde $f$ representa o modelo de aprendizado de máquina ajustado aos dados.
+
+A análise dos resultados permitirá identificar situações em que há desbalanceamento entre carga computacional e consumo energético, caracterizando possíveis ineficiências.
+
+\subsection{Metodologia Computacional}
+
+A implementação computacional foi realizada utilizando a linguagem Python, devido à sua ampla utilização em aplicações de ciência de dados e aprendizado de máquina.
+
+Inicialmente, os dados foram importados e organizados em estruturas adequadas para análise. Em seguida, foi realizada uma análise exploratória, permitindo identificar padrões iniciais e possíveis inconsistências nos dados.
+
+Os modelos preditivos foram desenvolvidos utilizando algoritmos de regressão implementados em bibliotecas como Scikit-learn e XGBoost. O treinamento foi realizado sobre o conjunto de dados de treinamento, enquanto a validação foi feita utilizando um conjunto separado, garantindo a avaliação adequada da capacidade de generalização.
+
+O desempenho dos modelos foi avaliado por meio das métricas erro absoluto médio (MAE) e raiz do erro quadrático médio (RMSE), conforme definido a seguir:
+
+\begin{equation}
+MAE = \frac{1}{n} \sum |y_i - \hat{y}_i|
+\end{equation}
+
+\begin{equation}
+RMSE = \sqrt{\frac{1}{n} \sum (y_i - \hat{y}_i)^2}
+\end{equation}
+
+Por fim, foram geradas visualizações gráficas que auxiliam na interpretação dos resultados, permitindo comparar valores reais e previstos.
+
+\subsection{Metodologia Experimental}
+
+Devido à dificuldade de obtenção de dados reais de operação de datacenters, os experimentos foram conduzidos por meio de simulação computacional.
+
+Foram considerados diferentes cenários de carga computacional, representando níveis distintos de utilização dos recursos, tais como baixa, média e alta carga. Para cada cenário, foi estimado o consumo energético utilizando os modelos desenvolvidos.
+
+Com base nessas simulações, foi possível analisar o comportamento do consumo energético ao longo do tempo e sua relação com a carga computacional. A abordagem permitiu reproduzir situações típicas de operação e observar padrões associados ao desperdício energético.
+
+\subsection{Análise dos Resultados}
+
+A análise dos resultados concentrou-se na avaliação quantitativa do desempenho dos modelos preditivos sob diferentes condições operacionais.
+
+Inicialmente, comparou-se a acurácia e o custo de inferência dos modelos por meio das métricas \textsf{MAE}, \textsf{RMSE} e o coeficiente de determinação ($R^2$), destacando-se o equilíbrio entre simplicidade estrutural e precisão. Em seguida, avaliou-se o comportamento das predições em cenários de transição de carga (baixa, média e alta utilização) para verificar a aderência das estimativas aos valores de referência.
+
+Por fim, discutiram-se as limitações do estudo, que incluem a representatividade dos dados simulados e a ausência de variáveis exógenas e reais como fatores ambientais (ex.: temperatura externa), especificidades de \textit{hardware} e custos energéticos associados aos sistemas de refrigeração.
+
+\end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FIM DO TEXTO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\bibliographystyle{abntex2-alf}
+\bibliography{bibliografia}
+
+\end{document}

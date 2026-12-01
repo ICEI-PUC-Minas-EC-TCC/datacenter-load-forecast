@@ -1,0 +1,610 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage{abakos}
+\usepackage[brazilian,english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{abntex2cite}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\setlength{\headheight}{22.4pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Ajuste de posicionamento de floats para evitar páginas com pouco texto.
+% Permite mais floats por página e reduz a fração mínima de texto exigida,
+% empacotando figuras e tabelas junto ao corpo em vez de isolá-las.
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{8}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Capa da revista
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\monog}{Previsão de Carga Computacional de Curto Prazo para Estimativa da Demanda Energética de TI em Datacenters: Um Estudo com o Alibaba Cluster Trace}
+\newcommand{\monogES}{Short-Term Computational Workload Forecasting for IT Energy Demand Estimation in Datacenters: A Study Using the Alibaba Cluster Trace}
+\newcommand{\origem}{Brasil}
+\newcommand{\editorial}{\textbf{Abakós}, Belo Horizonte, v. 14, n. 1, p. 00-00, Maio 2026 - ISSN: 2316-9451}
+
+%%%%%%%%%%%%%%%%% INFORMAÇÕES SOBRE AUTORES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\AutorA}{Jorge Inácio de Oliveira}
+\newcommand{\funcaoA}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursA}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailA}{jorge.oliveira@sga.pucminas.br}
+
+\newcommand{\AutorB}{Leonardo Piuzana Pizani}
+\newcommand{\funcaoB}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursB}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailB}{leonardo.pizani@sga.pucminas.br}
+
+\newcommand{\AutorC}{Lucas José de Freitas}
+\newcommand{\funcaoC}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursC}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailC}{ljfreitas@sga.pucminas.br}
+
+\newcommand{\AutorD}{Tiago Carvalho Moscoso}
+\newcommand{\funcaoD}{Bacharelando em Engenharia de Computação}
+\newcommand{\cursD}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailD}{tiago.moscoso@sga.pucminas.br}
+
+\newcommand{\AutorE}{Pedro Américo Almeida Magalhães Júnior}
+\newcommand{\funcaoE}{Orientador. Doutor em Engenharia}
+\newcommand{\cursE}{Instituto de Ciências Exatas e de Informática da PUC Minas}
+\newcommand{\emailE}{pamerico@pucminas.br}
+
+\newcommand{\keyword}[1]{\textsf{#1}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Pagina de titulo
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{flushleft}
+\begin{minipage} [c][5cm][b]{16.5cm}
+\includegraphics[scale=1.1]{figuras/pucmg.png}
+\end{minipage}
+ \vspace{0cm} {
+ \singlespacing \Large{\monog \symbolfootnote[1]{Submetido em 26/03/2026} \\ }
+  \normalsize{\monogES}
+ }
+\end{flushleft}
+
+\begin{flushright}
+\singlespacing
+\normalsize{\AutorA \footnote{\funcaoA. \cursA, \origem. E-mail: \emailA }} \\
+\normalsize{\AutorB \footnote{\funcaoB. \cursB, \origem. E-mail: \emailB }} \\
+\normalsize{\AutorC \footnote{\funcaoC. \cursC, \origem. E-mail: \emailC }} \\
+\normalsize{\AutorD \footnote{\funcaoD. \cursD, \origem. E-mail: \emailD }} \\
+\normalsize{\AutorE \footnote{\funcaoE. \cursE, \origem. E-mail: \emailE }} \\
+\end{flushright}
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+O crescimento de aplicações intensivas, em especial de Inteligência Artificial, intensificou o consumo energético dos \textit{datacenters}, com efeitos sobre redes elétricas e custos operacionais. Este trabalho propõe um \textit{pipeline} de Inteligência Artificial para prever a utilização futura de CPU no \textit{Alibaba Cluster Trace}, com memória, rede e disco como variáveis exógenas, e estimar a demanda energética de tecnologia da informação (TI) por um modelo paramétrico de potência. Comparam-se algoritmos de complexidade crescente, da persistência ingênua a modelos sequenciais, avalia-se por ablação se as exógenas agregam capacidade preditiva e quantifica-se como o erro de previsão se propaga para a estimativa de energia.
+\\\textbf{\keyword{Palavras-chave: }} Eficiência Energética. Datacenters. Inteligência Artificial. Previsão de Carga Computacional.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\selectlanguage{english}
+\begin{abstract}
+\noindent
+The growth of computationally intensive applications, especially in Artificial Intelligence, has increased the energy use of datacenters, with effects on electrical grids and operating costs. This paper proposes an Artificial Intelligence pipeline to forecast future CPU utilization on the \textit{Alibaba Cluster Trace}, using memory, network, and disk as exogenous variables, and to estimate the associated Information Technology (IT) energy demand through a parametric power model. It compares algorithms of increasing complexity, from naive persistence to sequential models, assesses through ablation whether the exogenous variables add predictive capacity, and quantifies how the prediction error propagates into the energy estimate.
+\\\textbf{\keyword{Keywords: }} Energy Efficiency. Datacenters. Artificial Intelligence. Workload Prediction.
+\end{abstract}
+
+\newpage
+
+\selectlanguage{brazilian}
+ \onehalfspace
+ \setlength{\parindent}{1.25cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% INICIO DO TEXTO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 1. INTRODUÇÃO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introdução}
+
+\subsection{Contextualização e Motivação}
+
+Os centros de processamento de dados (\textit{datacenters}) evoluíram de salas de servidores isoladas para infraestruturas globais que sustentam a economia digital. Da computação em nuvem à expansão da Inteligência Artificial (IA), a densidade computacional cresceu de forma acelerada. A gestão dessas unidades concentrou-se, historicamente, em disponibilidade e redundância; o consumo elétrico tornou-se um desafio operacional de primeira ordem. Estimativas da literatura indicam que os \textit{datacenters} respondem por entre 1\% e 3\% do consumo mundial de eletricidade, com crescimento associado a cargas de IA generativa \cite{shaffi2026}. No mesmo estudo, a transição entre energia renovável e a rede elétrica é tratada como problema operacional e econômico: um \textit{framework} combina previsão de demanda via XGBoost com programação linear inteira mista (MILP) e, nos experimentos reportados, eleva em 59,25\% o aproveitamento de energia renovável e reduz em 15\% o custo operacional.
+
+Esta pesquisa aborda a predição da carga computacional em \textit{datacenters} por Aprendizado de Máquina (\textit{Machine Learning}) e a estimativa do consumo energético associado.
+
+O problema técnico está na dinâmica das cargas de trabalho (\textit{workloads}). Sistemas de resfriamento e de distribuição de energia são frequentemente mantidos no nível máximo para evitar falhas em picos de demanda, o que gera desperdício quando o processamento está baixo e afasta o \textit{Power Usage Effectiveness} (PUE) do ideal teórico de 1,0. A definição desse índice e os patamares reportados na literatura estão na Seção~\ref{sec:pue-teorico}. As abordagens vigentes baseiam-se em regras estáticas ou em modelos lineares. Técnicas de Aprendizado de Máquina identificam relações não lineares entre variáveis operacionais e demanda elétrica e podem apoiar o planejamento energético.
+
+\subsection{Objetivos}
+
+\subsubsection{Objetivo geral}
+
+O objetivo geral deste trabalho será desenvolver e avaliar um \textit{pipeline} reprodutível de previsão da utilização futura de CPU de curto prazo, variável-alvo central, utilizando memória, rede e disco como variáveis exógenas, e de estimativa da demanda energética de TI associada, com base em métricas operacionais reais do \textit{Alibaba Cluster Trace} (v2018) e em um modelo paramétrico de potência parametrizado por dados externos de \textit{benchmark}, comparando algoritmos de complexidade crescente quanto à capacidade preditiva em múltiplos horizontes.
+
+\subsubsection{Objetivos específicos}
+
+Como objetivos específicos, pretende-se:
+
+\begin{itemize}
+    \item caracterizar estatisticamente a série de utilização de CPU do \textit{Alibaba Cluster Trace} v2018, variável-alvo deste trabalho, e as séries de memória, rede e disco, tratadas como variáveis exógenas preditoras (granularidade, estacionariedade, sazonalidade diária, qualidade dos dados);
+    \item construir um \textit{pipeline} de engenharia de atributos temporais (\textit{lags} e estatísticas móveis da própria CPU e das variáveis exógenas, variáveis de calendário) com prevenção explícita de vazamento de dados;
+    \item implementar e comparar quatro modelos de complexidade crescente, persistência ingênua, Ridge, \textit{gradient boosting} (XGBoost) e um modelo sequencial (LSTM ou TCN), para previsão direta da utilização futura de CPU em múltiplos horizontes de curto prazo;
+    \item conduzir um estudo de ablação de variáveis exógenas, comparando a capacidade preditiva de CPU a partir de (i) histórico de CPU isolado, (ii) CPU e memória, e (iii) CPU, memória, rede e disco, para determinar se atributos multivariados agregam capacidade preditiva à previsão de CPU;
+    \item avaliar os modelos por meio das métricas MAE, RMSE, MASE e de um \textit{skill score} relativo à persistência ingênua, com análise de erro por horizonte e validação temporal (\textit{rolling-origin}/\textit{TimeSeriesSplit} com purga temporal);
+    \item implementar um modelo paramétrico de potência de servidor, parametrizado com dados públicos de \textit{benchmark} (SPECpower\_ssj2008) e parâmetros de referência da literatura, com análise de sensibilidade ao parâmetro de calibração da não linearidade;
+    \item integrar a previsão de CPU ao modelo de potência para estimar a energia de TI de curto prazo, comparando a energia modelada a partir da utilização observada com a energia modelada a partir da utilização prevista;
+    \item documentar o \textit{pipeline} de forma reprodutível, com código versionado, sementes fixas e \textit{splits} documentados, para permitir replicação.
+\end{itemize}
+
+A discussão de cenários de PUE com valores externos da literatura não constitui objetivo específico deste trabalho (Seção~\ref{sec:dataset-limitacoes}).
+
+\subsection{Justificativa}
+
+Os \textit{datacenters} ocupam posição central na infraestrutura digital, e o impacto energético de sua operação acompanha a demanda por computação em nuvem, processamento massivo de dados e serviços de Inteligência Artificial. Há margem documentada de ganho de eficiência na redução do PUE, conforme a Seção~\ref{sec:pue-teorico}.
+
+A predição do consumo energético sustenta esse processo de melhoria de forma direta. Ela permite estimar demandas futuras, comparar cenários de carga e identificar situações em que o consumo permanece elevado mesmo com baixa utilização computacional, condição que caracteriza superdimensionamento e desperdício. Como a energia elétrica representa uma parcela expressiva dos custos operacionais de um \textit{datacenter} \cite{gao2014}, modelos preditivos apoiam decisões de aquisição de equipamentos, alocação de recursos e análise de viabilidade de projetos. Análises experimentais de sistemas de resfriamento indicam que as emissões indiretas associadas ao consumo elétrico respondem por mais de 90\% do impacto ambiental total da refrigeração nessas instalações \cite{erkek2026}, reforçando que a eficiência energética da infraestrutura é o vetor central de qualquer estratégia de redução de impacto climático. Esse conjunto de pressões converge para exigências regulatórias e critérios de governança ESG (\textit{Environmental, Social, and Governance}) que tornam a gestão inteligente do consumo uma demanda concreta, e não apenas uma preferência técnica \cite{zatonatska2024comprehensive}. No âmbito da União Europeia, o Artigo 12 da \citeonline{eu2023directive1791} (Diretiva de Eficiência Energética) instituiu a obrigatoriedade de que operadores de \textit{datacenters} tornem públicas informações sobre suas instalações; a \citeonline{eu2024reg1364} regulamentou essa obrigação, estabelecendo que operadores de \textit{datacenters} com demanda de potência de TI instalada de pelo menos 500 kW devem reportar anualmente, a uma base de dados europeia, um conjunto de indicadores de sustentabilidade -- entre eles o PUE, o \textit{Water Usage Effectiveness} (WUE), o \textit{Energy Reuse Factor} (ERF) e o \textit{Renewable Energy Factor} (REF). Essa exigência concreta de \textit{reporting} reforça, no plano regulatório, a relevância de métricas de eficiência energética e de modelos que apoiem sua estimativa e monitoramento.
+
+Este trabalho contribui para esse contexto ao propor uma abordagem orientada por dados capaz de correlacionar métricas operacionais com o comportamento energético de \textit{datacenters}, articulando métodos de Aprendizado de Máquina com ferramentas de análise de eficiência como o PUE.
+
+\subsection{Problema de pesquisa}
+
+Embora os \textit{datacenters} disponham de monitoramento operacional, a predição da carga futura permanece difícil pela dinâmica das cargas e pelas relações não lineares entre utilização e demanda elétrica. Parte significativa da literatura valida propostas apenas em simulação \cite{kahil2025}, limite detalhado na Seção~\ref{sec:trabalhos-correlatos}. A base pública adotada neste trabalho também não traz medição elétrica (Seção~\ref{sec:coleta-dados}).
+
+Este trabalho será orientado pela seguinte questão de pesquisa: \textit{em que medida modelos de Inteligência Artificial de complexidade crescente conseguem prever a utilização futura de CPU de curto prazo em um cluster de produção (Alibaba Cluster Trace v2018), utilizando memória, rede e disco como variáveis exógenas, com erro inferior ao de baselines ingênuos, e como esse erro de previsão se propaga para a estimativa da demanda energética de TI obtida por meio de um modelo paramétrico de potência?}
+
+\subsection{Escopo e delimitações}
+
+O escopo deste trabalho será limitado à modelagem preditiva da utilização futura de CPU em \textit{datacenters} a partir de métricas operacionais reais, utilizando uso de memória, tráfego de rede e disco como variáveis exógenas preditoras, e à estimativa, não à medição, da demanda energética de TI associada. Não serão abordados aspectos relacionados à construção civil, projeto físico detalhado de salas técnicas, implementação de sistemas reais de refrigeração ou controle automático direto de equipamentos industriais.
+
+A validação utilizará o \textit{Alibaba Cluster Trace} (v2018), base pública de um cluster de produção. Esse conjunto não contém medição elétrica, temperatura nem GPU (Seção~\ref{sec:coleta-dados}); a energia de TI será estimada por modelo paramétrico, e não medida. O trabalho avaliará a previsão da utilização futura de CPU e a propagação desse erro para a estimativa energética, sem substituir estudo elétrico, medição de potência ou projeto executivo de infraestrutura.
+
+\subsection{Organização do trabalho}
+
+Este trabalho está organizado em quatro seções. A primeira delimita o contexto da pesquisa, o problema investigado, os objetivos, a justificativa e o escopo do estudo. A segunda apresenta o referencial teórico, abordando eficiência energética em \textit{datacenters}, métricas como o PUE, previsão de carga computacional e modelagem paramétrica de potência. A terceira descreve a metodologia proposta, contemplando a coleta e o pré-processamento do \textit{Alibaba Cluster Trace}, a construção dos modelos preditivos de utilização futura de CPU, o modelo paramétrico de potência, os critérios de avaliação e os recursos utilizados. Por fim, a quarta seção apresenta os resultados preliminares desta etapa da pesquisa, com a síntese comparativa da literatura, a caracterização do dataset adotado, um ensaio preliminar em série auxiliar, a previsão de CPU num subconjunto do v2018 e as perspectivas para o desenvolvimento posterior do trabalho.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 2. REFERENCIAL TEÓRICO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Referencial Teórico}
+
+\subsection{Eficiência Energética em Datacenters}
+
+A eficiência energética em \textit{datacenters} envolve servidores, resfriamento, distribuição elétrica e equipamentos de rede. Correlacionar variáveis operacionais com o consumo é o ponto de partida das abordagens orientadas por dados. \cite{patel2025artificial} destaca que algoritmos treinados com dados de sensores podem antecipar demandas e contribuir para reduzir desperdício em resfriamento e na alocação de cargas. Em implementações industriais específicas, os autores registram reduções entre 20\% e 35\% no consumo de energia de resfriamento e melhora de 0,15 a 0,25 pontos no PUE. Esses resultados são referência de potencial, em condições distintas das deste trabalho. A métrica mais adotada para quantificar essa eficiência é o PUE, detalhado a seguir.
+
+\subsection{Power Usage Effectiveness (PUE)}
+\label{sec:pue-teorico}
+
+O PUE (\textit{Power Usage Effectiveness}) é a principal métrica utilizada para avaliar a eficiência energética global de um \textit{datacenter}. Definido como a razão entre a energia total consumida pelo \textit{datacenter} e a energia efetivamente utilizada pelos equipamentos de TI, o PUE ideal seria 1,0, valor que indicaria ausência completa de perdas na infraestrutura de suporte. Na prática, valores médios globais situam-se acima desse ideal, com registros históricos de \textit{datacenters} convencionais superiores a 2,2, que têm sido reduzidos para aproximadamente 1,48 por meio de modernizações de infraestrutura, conforme apontado por \citeonline{song2026}. Ainda assim, esse patamar indica que uma parcela da energia continua sendo dissipada em refrigeração, distribuição elétrica e outros sistemas auxiliares.
+
+O trabalho seminal de \citeonline{gao2014}, desenvolvido no Google, demonstrou que o PUE pode ser previsto com elevada precisão utilizando redes neurais treinadas com dados operacionais reais. O modelo proposto empregou cinco camadas ocultas e 19 variáveis de entrada, incluindo carga de servidores, temperatura, entalpia do ar externo, velocidade de bombas e número de \textit{chillers} em operação, obtendo um erro absoluto médio de 0,004 na predição do PUE. A análise de sensibilidade revelou que a entalpia do ar externo e a carga de TI são os fatores de maior impacto sobre o indicador, estabelecendo o paradigma \textit{data-driven} para a análise energética em \textit{datacenters}. Em um experimento específico, os autores registram que o aumento do \textit{setpoint} de temperatura da água de processo em 3°F promoveu uma redução de 0,005 no PUE, confirmada empiricamente em testes reais. \citeonline{zhang2022} propõem um \textit{framework} de previsão global do PUE que integra modelos físico-termodinâmicos com análise estatística, considerando três cenários de \textit{free cooling}. Utilizando dados meteorológicos horários de 60 regiões, os autores estimam o PUE anual antes da construção das instalações, demonstrando que variáveis climáticas e de localização também exercem influência determinante sobre a eficiência operacional; a análise de sensibilidade de Sobol conduzida pelos autores aponta a temperatura de bulbo seco externo (índice total de 0,717) e a umidade relativa (0,307) como os fatores de maior impacto sobre a incerteza do PUE, seguidos pela eficiência do UPS (0,202), com o CUE (\textit{Carbon Usage Effectiveness}) reportado como métrica complementar por região. Em instalações de alta densidade voltadas a aplicações de IA, sistemas de resfriamento líquido por placa fria (\textit{cold plate}) podem atingir índices de PUEcooling, relativos ao subsistema de resfriamento, entre 1,04 e 1,24, em contraste com valores de 1,60 típicos de sistemas de resfriamento a ar convencional, conforme demonstrado por \cite{cho2025} em análise numérica de um \textit{datacenter} de 30 MW voltado a aplicações de IA. Esses valores posicionam o sistema de resfriamento como determinante central do PUE global e motivam a construção de modelos capazes de capturar as interações entre carga computacional, infraestrutura de resfriamento e consumo energético total.
+
+Quando a base não traz medição elétrica, como ocorre no \textit{dataset} deste trabalho (Seção~\ref{sec:coleta-dados}), a potência associada à utilização é obtida por modelo paramétrico. \citeonline{fan2007power} propõem, a partir de medições sob carga variável, um modelo linear e um modelo empírico não linear; este trabalho adota o não linear, operacionalizado na Seção~\ref{sec:modelo-potencia}.
+
+As limitações das abordagens tradicionais de gestão energética, ainda predominantes em muitas instalações, são examinadas a seguir.
+
+\subsection{Métodos Tradicionais de Gestão Energética}
+
+As abordagens mais comuns de gestão energética em \textit{datacenters} usam limiares rígidos e reagem depois da variação do sistema, sem antecipar picos de demanda \cite{kahil2025}. Também não capturam relações não lineares entre carga, energia e temperatura \cite{gao2014}. A subseção seguinte examina o uso de Aprendizado de Máquina nessa limitação. A validação predominantemente simulada dessa literatura está na Seção~\ref{sec:trabalhos-correlatos}.
+
+\subsection{Aprendizado de Máquina Aplicado à Predição Energética}
+
+A aplicação de Aprendizado de Máquina à predição energética em \textit{datacenters} abrange três abordagens distintas: predição direta de consumo, controle preditivo e detecção de anomalias. Cada uma contribui de forma complementar para a análise de eficiência.
+
+Na predição de consumo de subsistemas de resfriamento, \cite{sulaiman2025cnn} propõem um modelo híbrido CNN-LSTM (\textit{Convolutional Neural Network -- Long Short-Term Memory}) otimizado pelo algoritmo \textit{Barnacles Mating Optimizer} (BMO) para estimar a potência de \textit{chillers}, obtendo RMSE de 0,5523 e $R^2$ de 0,9435, com desempenho superior às combinações do mesmo modelo com os meta-heurísticos GA, PSO, ACO e DE testadas no mesmo estudo. A análise de interpretabilidade com SHAP demonstrou que variáveis térmicas são as mais influentes no processo preditivo. Em escala maior, \cite{zhou2025load} propõem uma estrutura hierárquica que integra os subsistemas de computação, resfriamento e condicionamento de energia, obtendo $R^{2}$ superior a 0,9982 e erro relativo médio inferior a 0,63\%, com reduções de custo de eletricidade entre 13,40\% e 30,21\% em cenário simulado. Sob o ângulo da predição orientada a dados em ambiente real, \cite{veigas2025digital} desenvolvem uma abordagem inspirada em \textit{digital twins} para o cluster HPC CRESCO7, utilizando LightGBM para predição de temperatura de CPU, carga térmica e consumo energético em horizontes de curto e médio prazo, com baixos erros percentuais e demonstração de viabilidade em operação, complementada por um \textit{dashboard} interativo em Streamlit e por um \textit{health score} agregado por nó para acompanhamento do comportamento térmico e energético da infraestrutura. \cite{jonnalagadda2025ai} comparam redes neurais profundas com modelos de regressão e PSO em simulações para três níveis de carga, reportando MAE de 2,1 para redes neurais contra 3,4 para regressão, com economia projetada entre 13,6\% e 28,1\%. Esses resultados derivam exclusivamente de ambiente simulado, sem validação em \textit{datacenter} real.
+
+No campo do controle preditivo, \cite{zhao2024mpc} combinam modelos LSTM para predição de carga térmica com um algoritmo de \textit{Model Predictive Control} (MPC) para otimização dinâmica de um sistema multi-\textit{chiller}, reportando melhora de estabilidade térmica e economia de energia em relação a estratégias convencionais. \cite{patel2025artificial} descrevem a utilização de modelos treinados com dados de sensores de temperatura, umidade, fluxo de ar e padrões de carga para antecipar demandas energéticas e permitir ajustes proativos antes de picos de consumo.
+
+Complementando a perspectiva preditiva, a detecção de desvios no consumo constitui uma frente igualmente relevante. \cite{11470282} demonstram o uso de um Autoencoder robusto treinado com dados das versões do \textit{Alibaba Cluster Trace} voltadas a cargas de GPU (\textit{cluster-trace-gpu-v2023} e \textit{v2025}, distintas do \textit{cluster-trace-v2018} de propósito geral adotado neste trabalho) para identificar anomalias com base em métricas como CPU, GPU, rede, memória e disco, alcançando acurácia de 0,9453. \citeonline{noorchenarboo2025} investigam a instabilidade das explicações geradas por variantes do SHAP em modelos de \textit{deep learning} para detecção de anomalias no consumo elétrico, propondo a seleção do conjunto de referência com base em similaridade de cosseno ponderada pela importância global das variáveis. A abordagem obteve redução média de 38\% na variabilidade das explicações, com valores entre 26,1\% e 80,3\% a depender do cenário, em experimentos que avaliaram cinco \textit{datasets} de diferentes tipos de edificação e dez arquiteturas de redes neurais. Enquanto modelos preditivos estimam a demanda esperada, a detecção de anomalias identifica desvios em relação a esse comportamento, permitindo caracterizar situações associadas a desperdício ou falha operacional.
+
+A escolha dos modelos deste trabalho, detalhada na Seção~\ref{sec:modelagem-preditiva}, isola uma hipótese de capacidade a cada etapa da progressão, em vez de justapor algoritmos apenas pelo histórico de desempenho.
+
+\subsection{Previsão de Carga Computacional em Clusters}
+
+A previsão de carga computacional (\textit{workload forecasting}) em clusters de produção constitui a base metodológica mais direta deste trabalho, distinta da predição de consumo elétrico ou de variáveis térmicas tratada na subseção anterior. \citeonline{zhu2019attention} propõem uma rede LSTM \textit{encoder-decoder} com mecanismo de atenção para previsão de carga em ambiente de nuvem, validada sobre o \textit{Alibaba Cluster Trace} e sobre o \textit{Dinda Trace}, reportando desempenho superior a variantes convencionais de LSTM na previsão multivariada de padrões de carga mistos; os autores demonstram, no mesmo conjunto de dados adotado neste trabalho, que a modelagem sequencial explícita da dependência temporal captura estrutura relevante para a previsão de curto prazo, evidência que fundamenta a inclusão de um modelo sequencial na progressão de complexidade adotada na Seção~\ref{sec:modelagem-preditiva}. \citeonline{zhai2025} utilizam modelos LSTM para prever a carga de trabalho a partir do mesmo \textit{Alibaba Cluster Trace} (2018), como etapa de um esquema de escalonamento orientado por previsão (detalhado na subseção seguinte), reforçando a viabilidade de modelos sequenciais de previsão de carga sobre esse conjunto de dados especificamente. A separação entre previsão de carga, aprendida dos dados, e estimativa de potência, por modelo paramétrico, decorre da ausência de medição elétrica no \textit{trace} (Seção~\ref{sec:coleta-dados}). A limitação de validação simulada (Seção~\ref{sec:trabalhos-correlatos}) também alcança esta frente: vários estudos usam o \textit{trace} da Alibaba como entrada sem validar a previsão fora de um escalonador simulado. Este trabalho trata a previsão de CPU e a propagação do erro para a energia estimada como resultado central.
+
+\subsection{Controle Inteligente e Gestão Sustentável de Datacenters}
+
+Os trabalhos desta subseção tratam de controle operacional e escalonamento, fora do escopo preditivo deste trabalho. São contexto do estado da arte, não a base metodológica da Seção 3. A redução de PUE associada a \textit{datacenters} verdes está na Seção~\ref{sec:pue-teorico}. \citeonline{gulmez2026} revisam a aplicação de IA à otimização de redes elétricas inteligentes e reportam MAPE inferior a 2\% em modelos de previsão de carga elétrica sintetizados na literatura. \citeonline{zhai2025}, além da previsão de carga já discutida, integram essa previsão a um escalonamento orientado ao aproveitamento de energia eólica em \textit{datacenters} geodistribuídos. \citeonline{wang2026ea} apresentam o \textit{framework} EA, baseado em \textit{Deep Reinforcement Learning}, para escalonamento de cargas, gerenciamento de servidores e controle de resfriamento em um \textit{datacenter} parcialmente solar. \citeonline{8885124} combinam redes LSTM com um agente \textit{Deep Q-Network} para alocação de tarefas no Centro Nacional de Supercomputação de Singapura, com redução de aproximadamente 10\% no consumo de energia. \citeonline{11147246} comparam MLP e \textit{Random Forest} para predição de séries temporais de energia em ambiente institucional, com técnicas transferíveis a \textit{datacenters}. Esses estudos situam decisões que a predição energética pode apoiar; este trabalho não propõe controle operacional.
+
+\subsection{Trabalhos Correlatos}
+\label{sec:trabalhos-correlatos}
+
+\citeonline{kahil2025} conduzem uma revisão sistemática seguindo o protocolo PRISMA, analisando 65 estudos publicados entre 2019 e 2024 sobre a aplicação de técnicas de RL e DRL à otimização energética em \textit{datacenters}. Os autores identificam que mais de 60\% dos trabalhos concentram-se exclusivamente em subsistemas de TI, enquanto apenas 21\% abordam o resfriamento de forma isolada. Os algoritmos predominantes são DQN (33,8\%) e Q-learning (26,2\%), sendo aproximadamente 98\% dos métodos classificados como \textit{model-free}. Uma limitação crítica apontada é que 95\% dos estudos validam suas propostas exclusivamente em ambientes simulados, sem evidência de aplicação em cenários reais. Essa lacuna é diretamente relevante para o presente trabalho, que busca aproximar os modelos desenvolvidos de condições operacionais mais realistas.
+
+O trabalho apresentado em \cite{xiong2026} propõe um sistema híbrido para predição do consumo de energia elétrica, baseado na combinação de \textit{Support Vector Regression} (SVR) com algoritmos meta-heurísticos para otimização de hiperparâmetros, como PSO, GWO e ALO. Os resultados mostram redução dos erros de predição em relação a modelos tradicionais, demonstrando que a integração entre aprendizado de máquina e meta-heurísticas de otimização de hiperparâmetros melhora consistentemente a capacidade preditiva.
+
+O trabalho apresentado em \cite{pannocchi2024} aborda métodos de otimização em \textit{datacenters} voltados à alocação de máquinas virtuais em infraestruturas de funções de rede virtualizadas. A pesquisa compara diferentes estratégias de solução, incluindo programação linear inteira mista (MILP), heurísticas baseadas em algoritmos genéticos e uma heurística baseada em políticas otimizada por algoritmo genético. O estudo contribui ao evidenciar que a distribuição eficiente de cargas computacionais é um fator relevante para a redução do consumo energético em infraestruturas de grande escala; embora o foco do trabalho seja a alocação de funções de rede virtualizadas, domínio distinto da predição energética, a abordagem reforça a interdependência entre alocação computacional e demanda elétrica.
+
+Esses trabalhos mostram a interdependência entre carga computacional, resfriamento e demanda elétrica. A lacuna de validação em ambiente real, já quantificada nesta seção, é o ponto de partida deste trabalho.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 3. METODOLOGIA
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Metodologia}
+
+\subsection{Visão Geral da Metodologia}
+
+Este trabalho adotará uma abordagem orientada por dados (\textit{data-driven}) para prever a utilização futura de CPU e, a partir dela, estimar a demanda energética de TI. A Figura~\ref{fig:diagrama-metodologia} ordena as etapas; a replicação dependerá do pré-processamento, do \textit{split} temporal e da documentação dos experimentos.
+
+\subsection{Diagrama de Blocos da Metodologia}
+
+A Figura~\ref{fig:diagrama-metodologia} apresenta o fluxo. O erro da previsão de CPU é propagado pelo modelo de potência até a energia de TI. Cenários de PUE não entram no diagrama (Seção~\ref{sec:dataset-limitacoes}).
+
+\begin{figure}[H]
+\centering
+\caption[Diagrama de blocos da metodologia proposta]{Diagrama de blocos da metodologia proposta}
+\label{fig:diagrama-metodologia}
+\begin{tikzpicture}[
+    node distance=0.45cm and 0cm,
+    bloco/.style={
+        rectangle,
+        draw=black,
+        rounded corners=3pt,
+        align=center,
+        minimum width=10cm,
+        minimum height=0.65cm,
+        font=\small
+    },
+    seta/.style={-{Latex[length=3mm]}, thick}
+]
+\node[bloco] (a) {Pré-processamento temporal do \textit{Alibaba Cluster Trace} (\textit{machine\_usage})};
+\node[bloco, below=of a] (b) {Engenharia de atributos: \textit{lags}/estatísticas móveis de CPU e de exógenas (memória, rede, disco), calendário};
+\node[bloco, below=of b] (c) {\textit{Split} temporal com purga (\textit{rolling-origin}/\textit{TimeSeriesSplit})};
+\node[bloco, below=of c] (d) {Modelos de previsão direta de CPU por horizonte: Naive $\rightarrow$ Ridge $\rightarrow$ XGBoost $\rightarrow$ LSTM/TCN};
+\node[bloco, below=of d] (e) {Ablação de exógenas: CPU isolada vs.\ +memória vs.\ +memória/rede/disco};
+\node[bloco, below=of e] (f) {Avaliação da previsão de CPU (MAE, RMSE, MASE, \textit{skill score})};
+\node[bloco, below=of f] (g) {Modelo paramétrico de potência $P(u)=P_{idle}+(P_{busy}-P_{idle})(2u-u^r)$};
+\node[bloco, below=of g] (h) {Energia de TI estimada: observada vs.\ prevista};
+\node[bloco, below=of h] (i) {Propagação do erro de CPU para a estimativa de energia};
+\node[bloco, below=of i] (j) {Avaliação final e discussão dos resultados};
+
+\draw[seta] (a) -- (b);
+\draw[seta] (b) -- (c);
+\draw[seta] (c) -- (d);
+\draw[seta] (d) -- (e);
+\draw[seta] (e) -- (f);
+\draw[seta] (f) -- (g);
+\draw[seta] (g) -- (h);
+\draw[seta] (h) -- (i);
+\draw[seta] (i) -- (j);
+\end{tikzpicture}
+\\[0.3cm]
+\textbf{\footnotesize Fonte: Autoria própria.}
+\end{figure}
+
+\subsection{Coleta e Seleção dos Dados}
+\label{sec:coleta-dados}
+
+A base de dados adotada neste trabalho será o \textit{Alibaba Cluster Trace} v2018 \cite{alibaba2018clusterdata}, conjunto público de dados operacionais de um cluster de produção real, contendo 4.034 máquinas em \textit{machine\_meta}, monitoradas ao longo de 8 dias consecutivos, organizado em seis tabelas (\textit{machine\_meta}, \textit{machine\_usage}, \textit{container\_meta}, \textit{container\_usage}, \textit{batch\_task} e \textit{batch\_instance}). As variáveis relevantes para este trabalho incluem utilização de CPU e memória, largura de banda de memória, tráfego de rede de entrada e saída e utilização de disco, todas normalizadas na escala [0, 100] pela fonte, por motivo de confidencialidade.
+
+Nem todas as seis tabelas terão o mesmo papel na modelagem, e uma única tabela temporal será adotada como fonte primária. A tabela \textit{machine\_usage} será a \textbf{fonte primária única} da variável-alvo e das variáveis exógenas: registra, por máquina e instante de tempo, a série de \texttt{cpu\_util\_percent} (variável-alvo) e as séries de \texttt{mem\_util\_percent}, \texttt{mem\_gps} (largura de banda de memória), \texttt{net\_in}, \texttt{net\_out} e \texttt{disk\_io\_percent} (variáveis exógenas preditoras). A tabela \textit{machine\_meta} não fornece séries temporais -- contém apenas metadados estáticos (\texttt{cpu\_num}, capacidade de memória, status) -- e será usada exclusivamente para contextualizar, filtrar e ponderar as máquinas observadas (Seção~\ref{sec:preprocessamento}), não como fonte de atributos temporais. A tabela \textit{container\_usage}, de granularidade distinta (nível de contêiner, não de máquina física), \textbf{não será tratada como fonte primária} neste trabalho: não há, no desenho experimental atual, um experimento secundário definido que justifique sua adoção como unidade de análise adicional; sua exploração é registrada como trabalho futuro (Seção~\ref{sec:perspectivas}), não como parte do pipeline executado aqui. As tabelas \textit{container\_meta}, \textit{batch\_task} e \textit{batch\_instance} descrevem metadados de contêineres e eventos de submissão/execução de tarefas em lote, não observações contínuas de utilização por máquina, e não serão utilizadas neste trabalho.
+
+É necessário registrar, de forma explícita, que a documentação oficial do \textit{Alibaba Cluster Trace} v2018 não disponibiliza variáveis de potência elétrica, energia, temperatura ou GPU em nenhuma de suas tabelas -- GPU está disponível apenas em um conjunto de dados distinto, o \textit{cluster-trace-gpu-v2020}, referente a cargas de aprendizado de máquina e não ao cluster de propósito geral utilizado aqui. Essa ausência é consistente com a experiência relatada por \citeonline{everman2021cost} ao utilizar o mesmo \textit{trace}. Por esse motivo, a variável-alvo da etapa de aprendizado de máquina será exclusivamente a utilização futura de CPU (\texttt{cpu\_util\_percent}), e não o consumo energético diretamente; memória, rede e disco entram no modelo apenas como variáveis exógenas (Seção~\ref{sec:modelagem-matematica}), e a energia será obtida por um modelo paramétrico de potência (Seção~\ref{sec:modelo-potencia}), não por regressão direta sobre uma variável de energia inexistente na base.
+
+A leitura local de \textit{machine\_usage} realizada nesta etapa percorreu $246\,934\,820$ linhas e confirma os oito dias do período: a série agregada da execução preliminar cobre de 0 a $691\,190$~s. Os \textit{timestamps} são múltiplos de 10~s e não têm passo predominante --- o intervalo de 10~s responde por 11,0\% dos intervalos numa amostra de $2\,000\,000$ linhas. A documentação oficial não fixa o intervalo de amostragem; a execução preliminar adotou, por isso, uma grade explícita de 300~s. Os horizontes de previsão estão na Seção~\ref{sec:modelagem-preditiva}. Na frota completa agregada nesta execução, \texttt{mem\_gps} está ausente na maior parte das linhas e ficou fora do grupo de atributos de memória; a série de memória empregada é \texttt{mem\_util\_percent}.
+
+\subsection{Pré-processamento dos Dados}
+\label{sec:preprocessamento}
+
+Os dados coletados serão submetidos a procedimentos de limpeza, tratamento e preparação antes da modelagem. Essa etapa incluirá o tratamento de valores inválidos documentados no esquema do \textit{Alibaba Cluster Trace} (por exemplo, os valores $-1$ e $101$ em \textit{disk\_io\_percent}), a identificação de valores ausentes, e a normalização das variáveis de entrada. Por se tratar de dados de série temporal, a normalização será ajustada exclusivamente com o conjunto de treinamento de cada \textit{fold}, evitando vazamento de informação futura.
+
+A unidade experimental adotada será uma \textbf{série agregada em nível de cluster}, construída a partir da ponderação das séries individuais de \textit{machine\_usage} pela capacidade de cada máquina (\texttt{cpu\_num}, obtido de \textit{machine\_meta}), de modo a tratar a heterogeneidade de capacidade computacional já identificada no conjunto de dados. Como estratégia de sensibilidade complementar, a mesma análise será replicada sobre uma coorte homogênea de máquinas de mesma capacidade (mesmo \texttt{cpu\_num} e \texttt{status} ativo durante todo o período), permitindo verificar se os resultados obtidos na série ponderada se mantêm quando a heterogeneidade de hardware é eliminada por construção. Na leitura de \textit{machine\_meta} desta etapa, as máquinas registradas têm \texttt{cpu\_num} igual a 96. Na execução preliminar, a ponderação por capacidade equivale, portanto, à média aritmética, e a coorte de mesmo \texttt{cpu\_num} coincide com a população ativa: as duas análises produzem os mesmos números (Seção~\ref{sec:ensaio-v2}). A heterogeneidade de capacidade que motiva a ponderação não se manifesta neste \textit{trace}. A unidade de análise é a definida na Seção~\ref{sec:coleta-dados}. Antes da engenharia de atributos, as séries são reamostradas para a grade de 300~s justificada na mesma seção.
+
+A engenharia de atributos incluirá variáveis de defasagem temporal (\textit{lags}) e estatísticas móveis (médias, desvios-padrão, mínimos e máximos em janelas deslizantes) tanto da série-alvo de CPU quanto das variáveis exógenas (memória, rede, disco), além de variáveis de calendário. Como o campo \texttt{time\_stamp} do \textit{Alibaba Cluster Trace} é documentado como o número de segundos decorridos desde o início do período de coleta, sem confirmação de alinhamento com um horário civil de referência, as variáveis de calendário serão construídas como a \textbf{posição temporal dentro do ciclo de 24 horas do \textit{trace}} (não como "hora do dia" civil), codificada por meio de componentes cíclicas seno/cosseno; a sazonalidade semanal não será avaliada de forma robusta, dada a janela de apenas 7 a 8 dias do \textit{trace}. Defasagens e estatísticas móveis terminam no instante de origem, e o valor observado nesse instante entra como atributo. Nenhuma observação posterior à origem é utilizada no atributo nem no ajuste.
+
+A divisão dos dados em treinamento, validação e teste seguirá uma estratégia \textbf{temporal} (\textit{rolling-origin} ou \texttt{TimeSeriesSplit}), preservando a ordem cronológica das observações -- a divisão aleatória tradicional (por exemplo, 70/15/15 sem respeitar a ordem temporal) não será utilizada, pois permitiria que informações futuras vazassem para o treinamento. Um \textbf{intervalo de purga} (\textit{gap}/\textit{embargo}) será inserido entre o final de cada conjunto de treinamento e o início do conjunto de validação/teste subsequente, dimensionado pela soma do maior horizonte de previsão com a maior janela de \textit{lag}/estatística móvel utilizada como atributo, de modo que nenhum alvo futuro ou atributo construído a partir de observações posteriores ao corte atravesse a fronteira do \textit{split}. Um período final do \textit{trace} permanecerá completamente intocado até a avaliação final: qualquer seleção de hiperparâmetros ocorrerá exclusivamente sobre os dados anteriores a esse período de teste. Uma análise exploratória inicial será conduzida para identificar padrões, estacionariedade, correlações entre variáveis e possíveis inconsistências antes da fase de modelagem.
+
+\subsection{Modelagem Matemática}
+\label{sec:modelagem-matematica}
+
+Diferentemente de formulações que pressupõem a existência de uma variável de energia diretamente observável, a modelagem matemática deste trabalho separa explicitamente duas etapas: a previsão da utilização futura de CPU, tratada como problema de aprendizado supervisionado sobre dados reais, e a estimativa da potência elétrica associada a essa utilização, tratada como um modelo paramétrico parametrizado por dados externos de \textit{benchmark}.
+
+A utilização futura de CPU será modelada como uma função de seus próprios atributos temporais e das variáveis exógenas derivadas das observações passadas:
+
+\begin{equation}
+\hat{u}_{t+h} = f(u_{t}, u_{t-1}, \ldots, u_{t-k},\ \mathbf{x}_{t}, \mathbf{x}_{t-1}, \ldots, \mathbf{x}_{t-k},\ \text{estatísticas m\'oveis},\ \text{calend\'ario})
+\end{equation}
+
+em que $u_t$ representa a utilização de CPU observada (variável-alvo) no instante $t$, $\mathbf{x}_t$ é o vetor de variáveis exógenas observadas (memória, largura de banda de memória, rede e disco) no instante $t$, $h$ é o horizonte de previsão, $k$ é o número de defasagens consideradas, e $f$ é o modelo de aprendizado de máquina ajustado aos dados (Seção~\ref{sec:modelagem-preditiva}).
+
+O \textit{Alibaba Cluster Trace} não disponibiliza a energia total da instalação nem a energia de TI (Seção~\ref{sec:coleta-dados}). Este trabalho estimará apenas a energia de TI, pelo modelo paramétrico descrito a seguir. O PUE, definido na Seção~\ref{sec:pue-teorico}, não integra o pipeline experimental e não será calculado a partir do \textit{trace} (Seção~\ref{sec:dataset-limitacoes}).
+
+\subsection{Modelo de Potência}
+\label{sec:modelo-potencia}
+
+A potência elétrica de um servidor será estimada a partir de sua utilização computacional pelo modelo empírico não linear de \citeonline{fan2007power}, que os autores reportam ajustar-se melhor às medições do que a variante linear:
+
+\begin{equation}
+P(u) = P_{idle} + (P_{busy} - P_{idle}) \cdot (2u - u^{r})
+\end{equation}
+
+em que $u \in [0,1]$ é a utilização normalizada de CPU, $P_{idle}$ e $P_{busy}$ são as potências em ociosidade e em carga máxima, e $r$ é o parâmetro de não linearidade calibrado por \citeonline{fan2007power} ($r=1{,}4$ para a classe de máquinas estudada, não generalizável sem recalibração). $P_{idle}$ e $P_{busy}$ serão obtidos do banco SPECpower\_ssj2008 \cite{spec2008power} para um servidor representativo, dado que o hardware do cluster da Alibaba não é público. Como não há valor universal de $r$, ele é tratado como \textbf{análise de sensibilidade} ($r \in \{1{,}1;\ 1{,}4;\ 1{,}7\}$). O resultado é, portanto, um cenário de referência parametrizado com hardware externo, não o consumo físico medido.
+
+A energia de TI ao longo de um intervalo de tempo será obtida pela integração numérica da potência estimada. Duas séries de energia serão calculadas e comparadas: (i) a energia de referência, obtida a partir da utilização \textbf{observada}; e (ii) a energia projetada, obtida a partir da utilização \textbf{prevista} pelos modelos da Seção~\ref{sec:modelagem-preditiva}. A diferença entre essas duas séries permitirá quantificar como o erro de previsão de CPU se propaga para a estimativa de energia -- resultado central deste trabalho, que substitui a comparação direta de um suposto "consumo previsto" contra um "consumo real" inexistente na base de dados.
+
+\subsection{Modelagem Preditiva}
+\label{sec:modelagem-preditiva}
+
+A previsão da utilização futura de CPU foi realizada por uma progressão de modelos de complexidade crescente, cada um isolando uma hipótese sobre a série: a \textbf{persistência ingênua} ($\hat{u}_{t+h} = u_t$) como \textit{baseline}; o \textbf{Ridge}, que testa uma combinação linear de defasagens e calendário; o \textbf{XGBoost} e o \textbf{XGBoost sobre resíduos}, que testam interações não lineares; o \textbf{filtro de Kalman} e o \textbf{híbrido Kalman+XGBoost}, que testam a modelagem estatística de nível; e as redes sequenciais \textbf{DLinear}, \textbf{TCN} e \textbf{N-BEATSx}, que testam a dependência temporal aprendida sem engenharia manual de defasagens.
+
+A previsão em múltiplos horizontes adota estratégia \textbf{direta}: um modelo por horizonte, evitando a acumulação de erro da previsão recursiva. Os horizontes são $h \in \{5,\ 15,\ 30\}$ minutos, isto é, 1, 3 e 6 passos da grade de 300~s.
+
+Um \textbf{estudo de ablação} (configurações A, só CPU; B, CPU e memória; C, CPU, memória, rede e disco) avalia se as exógenas agregam capacidade preditiva. A ablação foi feita em todos os modelos sob o mesmo \textit{split} temporal com purga (Seção~\ref{sec:preprocessamento}), para não confundir a seleção do modelo com o efeito das variáveis.
+
+\subsection{Critérios de Avaliação}
+
+O desempenho dos modelos de previsão de CPU será avaliado por meio das métricas MAE (\textit{Mean Absolute Error}) e RMSE (\textit{Root Mean Squared Error}), definidas como:
+
+\begin{equation}
+MAE = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i|
+\end{equation}
+
+\begin{equation}
+RMSE = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
+\end{equation}
+
+em que $y_i$ representa o valor real e $\hat{y}_i$ o valor previsto pelo modelo, para $n$ observações. Como a utilização de CPU pode assumir valores próximos de zero, tornando MAPE/sMAPE instáveis, será reportado o \textbf{MASE} (\textit{Mean Absolute Scaled Error}), que normaliza o MAE do modelo pelo MAE da persistência ingênua sobre o mesmo horizonte:
+
+\begin{equation}
+MASE = \frac{\frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i|}{\frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}^{\,(h)}_{i,\mathrm{pers}}|}
+\end{equation}
+
+em que $\hat{y}^{\,(h)}_{i,\mathrm{pers}}$ é a previsão da persistência no mesmo horizonte $h$ e na mesma origem da observação $i$. O denominador não é o erro do ingênuo de um passo.
+
+Complementarmente, será calculado um \textbf{\textit{skill score}} relativo à persistência ingênua, $SS = 1 - \text{RMSE}_{\text{modelo}}/\text{RMSE}_{\text{naive}}$, expressando diretamente o ganho percentual de cada modelo sobre o \textit{baseline} de sanidade em cada horizonte. A avaliação incluirá análise de erro por horizonte de previsão, verificando se o erro cresce à medida que o horizonte se distancia do instante de previsão.
+
+A significância do ganho de cada modelo sobre a persistência é avaliada por \textbf{block bootstrap}, que preserva blocos contíguos de observações ao reamostrar, respeitando a dependência temporal dos erros que um bootstrap i.i.d. violaria. Isso permite reportar o \textit{skill score} com intervalo de confiança, em vez de um limiar arbitrário. A importância de variáveis, por permutação, complementa a avaliação em conjunto com a ablação (Seção~\ref{sec:modelagem-preditiva}).
+
+\subsection{Recursos Utilizados}
+
+O trabalho utiliza Python com Pandas e NumPy para tratamento de dados, Scikit-learn e XGBoost para os modelos clássicos, PyTorch (com aceleração CUDA) para as redes sequenciais, e Matplotlib para as visualizações. Os dados de entrada vêm do \textit{Alibaba Cluster Trace} v2018 \cite{alibaba2018clusterdata} e os parâmetros do modelo de potência, do banco SPECpower\_ssj2008 \cite{spec2008power}. A escrita é feita em \LaTeX{}, sob orientação do professor responsável.
+
+\subsection{Cronograma de Desenvolvimento}
+
+O desenvolvimento das atividades previstas para a próxima etapa do trabalho seguirá o planejamento apresentado na Tabela~\ref{tab:cronograma}, que abrange o período de agosto a dezembro de 2026.
+
+\begin{table}[htb]
+\caption{Cronograma de atividades}
+\label{tab:cronograma}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|}
+\hline
+\textbf{Atividade} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\
+\hline
+Seleção e coleta definitiva de \textit{dataset}  & $\checkmark$ &              &              &              &              \\
+Pré-processamento e análise exploratória          & $\checkmark$ & $\checkmark$ &              &              &              \\
+Implementação dos modelos preditivos              &              & $\checkmark$ & $\checkmark$ &              &              \\
+Avaliação e comparação de modelos (MAE, RMSE)     &              &              & $\checkmark$ &              &              \\
+Modelo de potência e propagação do erro para energia   &              &              & $\checkmark$ & $\checkmark$ &              \\
+Análise dos resultados e recomendações            &              &              &              & $\checkmark$ &              \\
+Redação do artigo final                           &              & $\checkmark$ & $\checkmark$ & $\checkmark$ &              \\
+Revisão pelo orientador e ajustes finais          &              &              &              & $\checkmark$ & $\checkmark$ \\
+Submissão e apresentação final                    &              &              &              &              & $\checkmark$ \\
+\hline
+\end{tabularx}
+\\[0.3cm]
+\textbf{\footnotesize Fonte: Autoria própria.}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 4. RESULTADOS PRELIMINARES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Resultados Preliminares}
+
+\subsection{Síntese Comparativa da Revisão Bibliográfica}
+
+Como resultado da revisão bibliográfica realizada nesta etapa da pesquisa, foram mapeadas as principais abordagens aplicadas à predição energética em \textit{datacenters}. A Tabela~\ref{tab:sintese-literatura} sistematiza os trabalhos mais representativos identificados na literatura, com destaque para as técnicas empregadas, as variáveis utilizadas, as métricas de avaliação e os principais resultados reportados.
+
+\begin{table}[htb]
+\caption{Síntese comparativa dos principais trabalhos revisados}
+\label{tab:sintese-literatura}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|P{3.1cm}|P{1.8cm}|Y|P{1.3cm}|P{2.3cm}|}
+\hline
+\textbf{Referência} & \textbf{Técnica} & \textbf{Variáveis de entrada} & \textbf{Métrica} & \textbf{Resultado} \\
+\hline
+\cite{gao2014} & MLP (5 camadas) & Carga TI, temperatura, entalpia, bombas & MAE & MAE = 0{,}004 na predição de PUE \\
+\hline
+\cite{zhou2025load} & Hierárquico (física + ML) & Computação, resfriamento, energia & $R^2$, erro relativo & $R^2 > 0{,}9982$; erro $< 0{,}63\%$ \\
+\hline
+\cite{veigas2025digital} & LightGBM (\textit{digital twin}) & CPU, carga térmica, potência & MAE, MAPE & Baixos erros; viável em ambiente HPC real \\
+\hline
+\cite{shaffi2026} & XGBoost + MILP & Carga do servidor, temperatura & Custo, renováveis & 59{,}25\% renováveis; 15\% redução de custo \\
+\hline
+\cite{zhu2019attention} & LSTM \textit{encoder-decoder} com atenção & Carga de trabalho (Alibaba/Dinda) & -- & Superior a LSTM convencional na previsão multivariada de carga \\
+\hline
+\end{tabularx}
+\\[0.3cm]
+\textbf{\footnotesize Fonte: Autoria própria, com base na literatura revisada.}
+\end{table}
+
+A Tabela~\ref{tab:sintese-literatura} alinha a escolha de MAE e RMSE à prática da área. As variáveis térmicas recorrentes nos trabalhos revisados não estão no \textit{Alibaba Cluster Trace} (Tabela~\ref{tab:datasets}), e a seleção de atributos fica restrita à carga computacional disponível. O relato de modelos híbridos motiva incluir modelos sequenciais ao lado de Ridge e XGBoost; não estabelece que vencerão no v2018. De fato, a execução na frota completa (Seção~\ref{sec:ensaio-v2}) ajustou DLinear, TCN e N-BEATSx, e nenhum superou os modelos clássicos nesta série agregada, o que confirma a cautela. A energia é estimada por modelo paramétrico (Seção~\ref{sec:coleta-dados}).
+
+\subsection{Dataset Adotado e suas Limitações}
+\label{sec:dataset-limitacoes}
+
+Este trabalho adota o \textbf{\textit{Alibaba Cluster Trace} v2018} \cite{alibaba2018clusterdata} como base experimental única, por se tratar de dados reais de um cluster de produção em larga escala, com granularidade adequada para previsão de curto prazo. A Tabela~\ref{tab:datasets} descreve as variáveis confirmadas na documentação oficial e as limitações verificadas no esquema publicado pelos mantenedores (\textit{schema.txt}).
+
+\begin{table}[htb]
+\caption{Dataset adotado (\textit{Alibaba Cluster Trace} v2018) e limitações confirmadas}
+\label{tab:datasets}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|P{2.6cm}|Y|Y|}
+\hline
+\textbf{Característica} & \textbf{O que o dataset fornece} & \textbf{O que o dataset \emph{não} fornece} \\
+\hline
+Escala e período & 4.034 máquinas em \textit{machine\_meta}, 8 dias consecutivos, 6 tabelas ($\sim$280 GB) & -- \\
+\hline
+Variáveis operacionais & CPU, memória, largura de banda de memória, tráfego de rede, disco, metadados de tarefas \textit{batch} & Temperatura, condições ambientais \\
+\hline
+Energia/potência & -- & Nenhuma medição elétrica; confirmado por \citeonline{everman2021cost} sobre o mesmo \textit{trace} \\
+\hline
+Hardware acelerado & -- & GPU (disponível apenas no \textit{dataset} distinto \textit{cluster-trace-gpu-v2020}) \\
+\hline
+Escala de valores & Normalizados em [0, 100] por confidencialidade & Capacidade absoluta (GB, watts) \\
+\hline
+\end{tabularx}
+\\[0.3cm]
+\textbf{\footnotesize Fonte: Autoria própria, com base em \cite{alibaba2018clusterdata} e \cite{everman2021cost}.}
+\end{table}
+
+A Tabela~\ref{tab:datasets} registra a ausência de colunas de potência, energia, temperatura e GPU. Essa ausência motiva a separação, na Seção~\ref{sec:modelagem-matematica}, entre a previsão de CPU e a estimativa paramétrica de energia. A fonte temporal primária é \textit{machine\_usage}; \textit{container\_usage} fica como continuidade futura (Seções~\ref{sec:coleta-dados} e~\ref{sec:perspectivas}). O PUE não será calculado a partir do \textit{trace}. Valores externos reunidos na Seção~\ref{sec:pue-teorico} permitem apenas um exercício de cenário sobre a energia de TI estimada (Seção~\ref{sec:modelo-potencia}), nunca um PUE medido nem um critério de sucesso. A previsão de CPU desta etapa usa a frota completa de 4.033 máquinas (Seção~\ref{sec:ensaio-v2}).
+
+\subsection{Ensaio preliminar em série auxiliar}
+\label{sec:ensaio-v1}
+
+Antes da execução no v2018, um ensaio de protocolo sobre o duty cycle agregado de GPU do \textit{trace} GenAI (1.441 instantes, passo de 57~s) validou a tubulação de atributos causais, corte temporal com purga e métricas. A série não é a utilização de CPU do v2018 e não há medição elétrica nesses arquivos. Foram ajustados persistência, média móvel, Ridge e \textit{histogram gradient boosting}, com semente 42. A persistência obteve o menor MAE nos três horizontes (0,529, 0,895 e 1,586), e os modelos de aprendizado permaneceram com \textit{skill score} negativo. A comparação é enviesada porque a persistência observa o valor na origem e os demais modelos não; além disso, há queda de nível entre treino e teste. O ensaio serviu apenas para validar o protocolo, não para sustentar conclusões sobre a CPU do v2018 (Seção~\ref{sec:ensaio-v2}).
+
+\subsection{Previsão de CPU num subconjunto do v2018}
+\label{sec:ensaio-v2}
+
+A execução aplica o protocolo das Seções~\ref{sec:coleta-dados} e~\ref{sec:preprocessamento} à \textbf{frota completa de 4.033 máquinas ativas} de \textit{machine\_usage}, com semente 42. A leitura em \textit{streaming} percorreu os cerca de 9~GB do arquivo descomprimido e agregou a utilização por média ponderada por \texttt{cpu\_num} numa grade de 300~s, resultando em 2.243 pontos ao longo dos oito dias do período. A CPU agregada tem média de 38,0 pontos percentuais, variando de 16,6 a 78,5. O corte temporal reserva as últimas 20\% das origens para teste (442 origens), com 30 origens de purga e 20\% do restante para validação. A série de memória é \texttt{mem\_util\_percent}; disco e rede entram como exógenas. Não há medição elétrica: a energia é tratada à parte (Seção~\ref{sec:modelo-potencia}). A Figura~\ref{fig:v2-serie} mostra a série agregada de CPU ao longo dos oito dias, com a oscilação diária de carga característica do \textit{trace}.
+
+\begin{figure}[htb]
+\centering
+\caption[Série agregada de CPU da frota]{Utilização agregada de CPU da frota (4.033 máquinas) ao longo dos oito dias do \textit{trace}}
+\label{fig:v2-serie}
+\includegraphics[width=0.9\textwidth]{figuras/v2_cpu_series.png}\\
+\textbf{\footnotesize Fonte: Autoria própria.}
+\end{figure}
+
+Foram comparados nove preditores de oito famílias: persistência e média móvel (de referência), Ridge, XGBoost, XGBoost sobre resíduos, filtro de Kalman de nível local, híbrido Kalman+XGBoost e três redes neurais (DLinear, TCN e N-BEATSx, treinadas em GPU), nos horizontes de 5, 15 e 30~min (1, 3 e 6 passos). A ablação A/B/C varia os atributos: A, somente CPU; B, CPU e memória; C, CPU, memória, rede e disco. Para cada preditor, a Tabela~\ref{tab:ensaio-v2} reporta o MAE da melhor configuração média de cada preditor, e o \textit{skill score} correspondente é descrito a seguir. A Figura~\ref{fig:v2-mae} compara o MAE por horizonte.
+
+A leitura é cautelosa. No horizonte de 5~min, a persistência é difícil de superar: apenas o filtro de Kalman e o DLinear a igualam ou a batem por margem mínima. Nos horizontes de 15 e 30~min, modelos que aprendem a partir do histórico passam à frente: o XGBoost obtém o menor MAE, com \textit{skill score} de 0,089 em 15~min e 0,174 em 30~min. As redes neurais mais complexas (TCN e N-BEATSx) \textbf{não} superaram os modelos clássicos nesta série; o resultado é coerente com a limitação de uma série agregada de apenas 2.243 pontos, aquém do volume em que redes profundas costumam se destacar.
+
+\begin{table}[htb]
+\caption{MAE no teste final por horizonte, utilização agregada de CPU da frota completa (4.033 máquinas). Entre parênteses, a configuração de atributos de menor erro médio.}
+\label{tab:ensaio-v2}
+\centering
+\footnotesize
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Preditor} & \textbf{5 min} & \textbf{15 min} & \textbf{30 min} \\
+\hline
+Persistência & 3,146 & 4,389 & 5,056 \\
+\hline
+Filtro de Kalman & 3,099 & 4,317 & 4,968 \\
+\hline
+Ridge (B) & 3,563 & 4,150 & 4,381 \\
+\hline
+XGBoost (B) & 3,483 & 4,243 & 4,327 \\
+\hline
+Híbrido Kalman+XGBoost (A) & 3,137 & 4,389 & 4,798 \\
+\hline
+DLinear (C) & 3,111 & 4,514 & 4,862 \\
+\hline
+TCN (C) & 3,454 & 4,829 & 5,581 \\
+\hline
+N-BEATSx (C) & 3,901 & 5,134 & 5,153 \\
+\hline
+\end{tabular}
+\\[0.3cm]
+\textbf{\footnotesize Fonte: Autoria própria. Resultado preliminar; não há medição elétrica.}
+\end{table}
+
+Em termos de \textit{skill score} contra a persistência, o filtro de Kalman fica em torno de 0,015 nos três horizontes; o XGBoost (A) vai de $-0{,}159$ em 5~min a 0,089 em 15~min e 0,174 em 30~min; o Ridge (B) alcança 0,126 em 30~min; e o DLinear fica próximo de zero. Valores negativos indicam erro maior que o da persistência.
+
+\begin{figure}[htb]
+\centering
+\caption[MAE por modelo e horizonte]{MAE no teste final por modelo e horizonte, utilização agregada de CPU da frota completa}
+\label{fig:v2-mae}
+\includegraphics[width=0.9\textwidth]{figuras/v2_mae_by_model.png}\\
+\textbf{\footnotesize Fonte: Autoria própria.}
+\end{figure}
+
+A significância estatística foi avaliada por \textit{block bootstrap} (blocos de 24 passos, 2.000 reamostragens), que preserva a autocorrelação da série. O filtro de Kalman tem \textit{skill} pequeno, porém com intervalo de 95\% inteiramente positivo nos três horizontes (por exemplo, $[0{,}007;\ 0{,}022]$ em 5~min), o único ganho consistente e distinguível do acaso. Já o ganho maior do XGBoost em 15 e 30~min vem com intervalo que cruza zero (por exemplo, $[-0{,}159;\ 0{,}294]$ em 30~min), o que impede afirmar vantagem estável neste corte. A Figura~\ref{fig:v2-skill} mostra os intervalos no horizonte de 30~min.
+
+\begin{figure}[htb]
+\centering
+\caption[Skill com intervalo de confiança]{\textit{Skill score} com intervalo de 95\% por \textit{block bootstrap}, horizonte de 30~min}
+\label{fig:v2-skill}
+\includegraphics[width=0.75\textwidth]{figuras/v2_skill_ci_h6.png}\\
+\textbf{\footnotesize Fonte: Autoria própria.}
+\end{figure}
+
+Quanto à ablação, a adição de memória, rede e disco (configurações B e C) não produziu ganho consistente sobre a CPU isolada (configuração A); em 30~min, a configuração A obteve o maior \textit{skill}. Esse resultado negativo é relevante: nesta série agregada, as exógenas não agregam capacidade preditiva de forma estável. Como as máquinas do \textit{trace} têm \texttt{cpu\_num} igual a 96 (Seção~\ref{sec:preprocessamento}), a ponderação por capacidade é uniforme e a coorte homogênea coincide com a população. Estes números descrevem a frota agregada; não encerram a hipótese do modelo sequencial nem a estimativa de energia, tratada na Seção~\ref{sec:ensaio-v2-energia}.
+
+\subsection{Estimativa de energia de TI e propagação do erro}
+\label{sec:ensaio-v2-energia}
+
+A partir da previsão de CPU, a demanda energética de TI é estimada pelo modelo paramétrico de potência da Seção~\ref{sec:modelo-potencia}, na forma não linear de \citeonline{fan2007power}, $P(u) = P_{idle} + (P_{max}-P_{idle})\,(2u - u^{r})$. A utilização de CPU, já em $[0,100]$, é normalizada para $[0,1]$; adotam-se, para um servidor de referência, $P_{idle} = 200$~W e $P_{max} = 500$~W, na ordem de grandeza de resultados públicos do \textit{benchmark} SPECpower\_ssj2008 \cite{spec2008power}. Como não há medição elétrica no \textit{trace} (Tabela~\ref{tab:datasets}), os valores em kWh são estimativas de método, não consumo medido. O expoente $r$ entra como análise de sensibilidade, com valores 1,1, 1,4 e 1,7.
+
+A energia é calculada em dois cenários sobre o bloco de teste do horizonte de 30~min: a partir da utilização \emph{observada} (energia de referência) e da \emph{prevista} pelo XGBoost (energia projetada). A Tabela~\ref{tab:v2-energia} resume os dois valores e o erro relativo entre eles, que quantifica como o erro de previsão de carga se propaga para a estimativa energética. Com MAE de 4,21 pontos percentuais na CPU, o erro relativo de energia fica entre $-1{,}3\%$ e $-1{,}4\%$: o modelo subestima levemente a demanda, o que é relevante para o dimensionamento, pois sugere a necessidade de uma margem de segurança sobre a energia projetada para cobrir picos.
+
+\begin{table}[htb]
+\caption{Energia de TI estimada no horizonte de 30~min a partir da utilização observada e da prevista (XGBoost), por sensibilidade em $r$}
+\label{tab:v2-energia}
+\centering
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{$r$} & \textbf{Energia observada (kWh)} & \textbf{Energia prevista (kWh)} & \textbf{Erro relativo} \\
+\hline
+1,1 & 12,206 & 12,032 & $-0{,}0143$ \\
+\hline
+1,4 & 13,152 & 12,978 & $-0{,}0132$ \\
+\hline
+1,7 & 13,872 & 13,690 & $-0{,}0131$ \\
+\hline
+\end{tabular}
+\\[0.3cm]
+\textbf{\footnotesize Fonte: Autoria própria. Estimativa de método; kWh dependem do servidor de referência, sem medição elétrica.}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\caption[Energia de TI por sensibilidade em $r$]{Energia de TI estimada por valor de $r$, a partir da utilização observada e da prevista, no horizonte de 30~min}
+\label{fig:v2-energia}
+\includegraphics[width=0.72\textwidth]{figuras/v2_energy_by_r.png}\\
+\textbf{\footnotesize Fonte: Autoria própria.}
+\end{figure}
+
+A Figura~\ref{fig:v2-energia} ilustra os dois cenários de energia por valor de $r$: as barras de energia observada e prevista ficam próximas nos três valores, o que reflete o erro relativo pequeno da propagação.
+
+\subsection{Perspectivas para a Continuidade da Pesquisa}
+\label{sec:perspectivas}
+
+A execução da Seção~\ref{sec:ensaio-v2} cobriu a frota completa de 4.033 máquinas, comparou oito famílias de preditores (incluindo as redes neurais DLinear, TCN e N-BEATSx), aplicou \textit{block bootstrap} para intervalos de confiança e estimou a energia de TI com propagação do erro (Seção~\ref{sec:ensaio-v2-energia}). Os achados centrais são: o filtro de Kalman tem o único ganho estatisticamente consistente sobre a persistência; o XGBoost obtém o maior \textit{skill} em 15 e 30~min, porém sem significância estável; as redes neurais não superaram os modelos clássicos nesta série agregada; e as variáveis exógenas não agregaram capacidade preditiva de forma consistente. Permanece em aberto a avaliação em granularidade de contêiner (\textit{container\_usage}, Seção~\ref{sec:coleta-dados}), a calibração do modelo de potência a um hardware específico e a análise da distribuição de carga entre máquinas individuais, além do PUE, que não será estimado a partir do \textit{trace} por ausência de medição elétrica (Tabela~\ref{tab:datasets} e Seção~\ref{sec:dataset-limitacoes}). O código, os \textit{splits} e as figuras estão versionados e são reprodutíveis com semente fixa.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FIM DO TEXTO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliographystyle{abntex2-alf}
+\bibliography{bibliografia}
+
+\end{document}

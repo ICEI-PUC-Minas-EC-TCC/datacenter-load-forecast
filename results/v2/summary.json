@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "n_machines": 4033,
+  "n_series_points": 2243,
+  "grid_seconds": 300,
+  "n_train": 1393,
+  "n_validation": 348,
+  "n_test": 442,
+  "cpu_mean_train": 37.376861337493985,
+  "cpu_mean_test": 40.438315781251255,
+  "best_energy_model_h0": "kalman",
+  "nn_executed": true,
+  "preliminary_statement": "Série de utilização de CPU do Alibaba Cluster Trace v2018 (machine_usage). Não há medição elétrica: a energia é estimada por modelo paramétrico de potência e os kWh dependem dos parâmetros do servidor de referência.",
+  "elapsed_seconds": 41.88282509999999
+}
