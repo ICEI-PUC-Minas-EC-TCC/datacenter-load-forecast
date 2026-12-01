@@ -1,0 +1,25 @@
+# Dados brutos e processados (grandes; não versionar)
+data/
+!data/.gitkeep
+
+# Ambientes e caches Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Artefatos de build do LaTeX (manter .tex, .bib, .pdf e figuras)
+Tcc LaTeX/*.aux
+Tcc LaTeX/*.log
+Tcc LaTeX/*.bbl
+Tcc LaTeX/*.blg
+Tcc LaTeX/*.fls
+Tcc LaTeX/*.fdb_latexmk
+Tcc LaTeX/*.out
+Tcc LaTeX/*.synctex.gz
+Tcc LaTeX/*.toc
+
+# Relatórios temporários de execução
+cache_build_report.txt
+*.tmp

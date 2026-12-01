@@ -1,0 +1,15 @@
+persistence & 0,000 & 0,000 & 0,000 \\
+\hline
+kalman & 0,015 & 0,016 & 0,015 \\
+\hline
+ridge (B) & -0,102 & 0,071 & 0,126 \\
+\hline
+xgboost (B) & -0,079 & 0,059 & 0,152 \\
+\hline
+hybrid_kalman_xgb (A) & 0,006 & 0,002 & 0,071 \\
+\hline
+dlinear (C) & 0,002 & -0,032 & 0,037 \\
+\hline
+tcn (C) & -0,087 & -0,117 & -0,117 \\
+\hline
+nbeatsx (C) & -0,225 & -0,175 & 0,004 \\

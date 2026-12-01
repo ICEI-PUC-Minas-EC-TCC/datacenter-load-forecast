@@ -1,0 +1,33 @@
+name: CI
+
+# Roda em todo push e em toda abertura/atualização de PR para a main,
+# cobrindo o fluxo de merge na main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+
+      - name: Rodar testes
+        # Os testes que dependem dos dados brutos (não versionados) pulam
+        # automaticamente quando os arquivos estão ausentes.
+        run: python -m pytest -q
